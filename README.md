@@ -2,7 +2,7 @@
 
 An X reply bot powered by Venice AI. People tag it in a post or thread to get
 more information. It reads X the way `@grok` does and answers in Venice's
-voice: uncensored and unbiased, with every model in private mode.
+voice: unrestricted and unbiased, with every model in private mode.
 
 Running it: [`docs/OPERATOR.md`](docs/OPERATOR.md) lists everything the
 operator needs (X App and credits, keys, Venice key, hosting, costs, first run).
@@ -13,7 +13,7 @@ operator needs (X App and credits, keys, Venice key, hosting, costs, first run).
   model): DeepSeek V4.1 Flash 1017 Uncensored for anything contested or taboo
   (most questions), Kimi K3 only for math, code and technical deep-dives that
   aren't
-- **Uncensored, unbiased voice** — frank answers on any topic, a clear verdict
+- **Unrestricted, unbiased voice** — frank answers on any topic, a clear verdict
   where the evidence lands (or Unverified), no side gets a pass; a final check on
   every reply for hard lines, unsupported claims about real people, and VVV/DIEM
   return figures; plus a short list of hard lines

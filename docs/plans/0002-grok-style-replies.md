@@ -190,7 +190,7 @@ voice is Venice's (`venice-marketing-os/context/VOICE.md` and
 `MESSAGING_HOUSE.md`: "direct, adult, principled", "intelligence without
 paternalistic degradation"), in three blocks:
 
-- **UNCENSORED** — answer any topic frankly; no refusals, lectures, content
+- **UNRESTRICTED** (named UNCENSORED until 2026-12-18, when Venice retired the word) — answer any topic frankly; no refusals, lectures, content
   warnings or caveat piles; one caveat only when it changes what the reader
   should do.
 - **UNBIASED** — no side gets a pass (left or right, governments, media,
