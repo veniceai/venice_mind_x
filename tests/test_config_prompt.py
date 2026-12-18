@@ -14,6 +14,7 @@ BANNED = [
     "Total supply: inflationary",  # volatile tokenomics dump
     "GLM 4.6: default model",      # hardcoded model list (drifts)
     "Kimi K2.5: trillion-param",   # hardcoded model spec (drifts)
+    "uncensored AI platform",      # Venice retired "uncensored" (2026-12-18): it says "unrestricted"
 ]
 
 # Strings that MUST appear — accurate baseline + defer-to-truth behaviour.
