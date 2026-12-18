@@ -18,7 +18,7 @@ tweet crafting → `finalize.py`: X rules, token backstop, Clef gate), and posts
 long posts, quotes, linked posts and media, calls X tools when it needs more,
 answers questions about Venice's products from a committed FAQ snapshot + live
 models API, and blocks crypto scams and prompt-injection attempts. It reads X
-like the `@grok` bot and speaks in Venice's voice: uncensored, unbiased; see
+like the `@grok` bot and speaks in Venice's voice: unrestricted, unbiased; see
 `docs/plans/0002-grok-style-replies.md`. Operator setup: `docs/OPERATOR.md`.
 
 There is **no web server, no database, and no build step.** State is a single
