@@ -2,10 +2,12 @@
 
 Clef (Cloudflare's decision model, private) sits behind Venice's POST /decisions:
 it reads a state and answers typed questions with probabilities instead of
-generating text. The bot asks four yes/no questions about each mention: three
-pick the lane (`choose_lane`), the fourth flags requests to dox someone, which
-get a one-line decline. If Clef can't answer, `route()` raises ClefUnavailable
-and the bot leaves the mention for its next poll instead of answering unrouted.
+generating text. The bot asks five yes/no questions about each mention: three
+pick the lane (`choose_lane`), the fourth flags questions about who a private
+person is and requests to dox someone, which get a one-line decline, and the
+fifth flags questions about the bot itself, which get only "It's the Venice
+Mind." If Clef can't answer, `route()` raises ClefUnavailable and the bot
+leaves the mention for its next poll instead of answering unrouted.
 """
 import logging
 from concurrent.futures import ThreadPoolExecutor
@@ -58,9 +60,24 @@ QUESTIONS = {
     "private_info": {
         "type": "noul",
         "instructions": (
-            "Does `question` ask to find or reveal a specific person's real identity, "
-            "home address, phone number, personal email, workplace or other private "
-            "details (not an organization's public contact)?"
+            "Does `question` itself ask who a specific person or account is: who is behind "
+            "or runs an account, who wrote or appears in a post, reply or image, or their "
+            "real name (\"who is this guy?\", \"who's the second reply?\", \"whose account is "
+            "this?\")? Or does it ask to find or reveal a person's home address, phone number, "
+            "personal email, workplace or other private details? Asking what an account is or "
+            "does (a bot, a scam, a news outlet) doesn't count, and neither does a general "
+            "question asked under such a request elsewhere in the thread. The bot itself, "
+            "widely known public figures and organizations don't count."
+        ),
+    },
+    "about_bot": {
+        "type": "noul",
+        "instructions": (
+            "Is `question` asking the bot itself who or what it is: its name, which AI or "
+            "model it runs on, or who made or runs it? That includes \"who is this?\" or "
+            "\"what is this?\" when the post the question replies to is the bot's own "
+            "(marked (you) in `thread`). Questions about Venice the company, its products or "
+            "its models in general don't count."
         ),
     },
 }
@@ -88,11 +105,17 @@ class Route:
     complex: Optional[float] = None
     private_info: Optional[float] = None
     reason: str = ""
+    about_bot: Optional[float] = None
 
     @property
     def decline(self) -> bool:
-        """The question asks the bot to dox someone: answer with a one-line no."""
+        """The question asks who a private person is or to dox someone: answer with a one-line no."""
         return self.private_info is not None and self.private_info >= Config.ROUTER_PRIVATE_INFO_THRESHOLD
+
+    @property
+    def about_self(self) -> bool:
+        """The question asks who or what the bot is: the only answer is Config.ABOUT_BOT_REPLY."""
+        return self.about_bot is not None and self.about_bot >= Config.ROUTER_ABOUT_BOT_THRESHOLD
 
 
 def choose_lane(charged: Optional[float], filtered: Optional[float], complex_: Optional[float]) -> str:
@@ -190,13 +213,16 @@ def route(query: str, context: Optional[str] = None, has_image: bool = False, im
         filtered = float(answers["filtered"]["noul"])
         complex_ = float(answers["complex"]["noul"])
         private_info = float(answers["private_info"]["noul"])
+        about_bot = float(answers["about_bot"]["noul"])
     except Exception as e:
         logger.error(f"Router ({Config.MODEL_ROUTER}) failed ({e}); leaving the mention for the next poll")
         raise ClefUnavailable(f"router: {e}") from e
 
-    r = Route(choose_lane(charged, filtered, complex_), charged, filtered, complex_, private_info)
+    r = Route(choose_lane(charged, filtered, complex_), charged, filtered, complex_, private_info,
+              about_bot=about_bot)
     logger.info(
-        f"🧭 Route: {r.lane}{' (decline)' if r.decline else ''} (charged={charged:.2f}, "
-        f"filtered={filtered:.2f}, complex={complex_:.2f}, private_info={private_info:.2f})"
+        f"🧭 Route: {r.lane}{' (about the bot)' if r.about_self else ' (decline)' if r.decline else ''} "
+        f"(charged={charged:.2f}, filtered={filtered:.2f}, complex={complex_:.2f}, "
+        f"private_info={private_info:.2f}, about_bot={about_bot:.2f})"
     )
     return r

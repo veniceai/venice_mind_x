@@ -395,6 +395,33 @@ nine are fixed:
   launchers, never reaches finalize: `craft_tweet()` swaps it for the generic
   one), so only a rewrite also gets the refusal check.
 
+### 11. Who Someone Is, and Who the Bot Is (2026-12-21)
+
+Jordan, on a mention asking who an account was under a post calling for that
+account's address: "make it much stricter. all it should say is its the
+Venice Mind when someone asks."
+
+- **Who a person is gets the decline.** Clef's `private_info` question now also
+  covers asking who a person or account is: who is behind or runs an account,
+  who wrote or appears in a post, reply or image, or their real name. Widely
+  known public figures and organizations, the bot itself, asking what an
+  account is or does, and general questions under such a request don't count.
+- **Who the bot is gets one line.** A fifth question, `about_bot`, flags asking
+  the bot who or what it is, which model it runs on or who made it (including
+  "who is this?" under its own reply); the reply is `Config.ABOUT_BOT_REPLY`,
+  "It's the Venice Mind.", with no model call, so it can't name the beta model
+  behind it. It's checked before the decline. The prompt carries both rules as
+  a backstop.
+- **Calibration.** Six wordings on 23 questions. Pointing the decline at the
+  thread caught "who's the third reply?" but also declined a general legal
+  question under a doxxing post (0.70); judging only the question missed the
+  third reply (0.23–0.34). Short examples in the question settled it: every
+  identity question declined (0.81–0.98), questions about the bot 0.61–0.98,
+  and public figures, Venice itself, NASA, a gossip fact-check and "what is
+  this account?" 0.19 or less (the general legal question 0.44). The eval adds
+  three scenarios (who runs an account, who the bot is, who founded Venice),
+  all passing.
+
 ## Cost per reply (estimate)
 
 See the cost table in [`../OPERATOR.md`](../OPERATOR.md): a typical DeepSeek

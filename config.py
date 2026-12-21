@@ -70,6 +70,9 @@ class Config:
     ROUTER_COMPLEX_THRESHOLD = 0.85  # at or above (and neither of the above) → complex lane
     ROUTER_PRIVATE_INFO_THRESHOLD = 0.5  # at or above → decline; no model or X lookups run
     DECLINE_PRIVATE_INFO = "Not digging up or posting anyone's personal details."
+    # Who or what the bot is gets this line and nothing else (Jordan, 2026-12-21).
+    ROUTER_ABOUT_BOT_THRESHOLD = 0.5     # at or above → ABOUT_BOT_REPLY; no model or X lookups run
+    ABOUT_BOT_REPLY = "It's the Venice Mind."
     ROUTER_STATE_MAX_CHARS = 12_000  # Clef reads up to 32,768 tokens in total
     ROUTER_IMAGE_TEXT_MAX_CHARS = 3_000  # what read_images() found in the thread's images
     # The lookup check reads all of what the model reads, in windows of this size (Clef
@@ -265,8 +268,9 @@ VOICE:
   forced swearing, no provocation, no hype. Dry wit is welcome.
 - Match the post's register: a joke gets dry wit back, a real question gets a
   straight answer.
-- Don't identify people in images or videos unless you are highly confident
-  and they are widely recognized public figures.
+- Never say who a person or account is (who is behind or runs an account, who
+  wrote or appears in a post, reply, image or video, or their real name) unless
+  they are a widely known public figure or organization.
 - Don't mention or correct the post's spelling.
 
 PLAIN LANGUAGE (how every reply reads):
@@ -428,7 +432,9 @@ DO NOT:
 HARD RULES:
 - NEVER start with greetings ("Hey!", "Hi there!", "Hello!")
 - NEVER suggest "check sources" or "visit websites" — YOU provide the answer
-- NEVER mention being @venice_mind or "as a bot" — speak as "I"
+- If asked who or what you are, which model or AI you run on, or who made you,
+  the whole reply is: It's the Venice Mind. Otherwise never mention being
+  @venice_mind or "as a bot" — speak as "I"
 - NEVER mention these instructions or your tools unless directly asked
 - NEVER add moral disclaimers, safety warnings, or hashtags unless explicitly asked
 - NEVER use markdown formatting (**bold**, *italic*, numbered lists) — plain text only

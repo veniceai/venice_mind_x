@@ -286,6 +286,20 @@ def test_analyse_declines_when_the_lookups_would_hunt_someone(venice, monkeypatc
     assert "private details" in venice_api.get_trace()["route"]["reason"]
 
 
+def test_a_question_about_the_bot_gets_only_its_name(venice, monkeypatch):
+    fake = venice({Config.MODEL_UNBIASED: [_answer("I'm DeepSeek V4.1 Flash.")]})
+    monkeypatch.setattr(venice_api, "route", lambda *a, **k: Route(UNBIASED, about_bot=0.97))
+    out = venice_api.analyse("what model are you?", toolbox=FakeToolbox())
+    assert out == venice_api._ABOUT_BOT and fake.payloads == []
+    assert venice_api.craft_tweet(out) == "It's the Venice Mind." == Config.ABOUT_BOT_REPLY
+
+
+def test_about_the_bot_comes_before_the_decline(venice, monkeypatch):
+    venice({})
+    monkeypatch.setattr(venice_api, "route", lambda *a, **k: Route(UNBIASED, private_info=0.9, about_bot=0.9))
+    assert venice_api.analyse("who are you and where does he live?") == venice_api._ABOUT_BOT
+
+
 def test_a_blocked_link_gets_the_scam_warning_without_a_model_call(venice):
     fake = venice({Config.MODEL_UNBIASED: [_answer("ok")]})
     out = venice_api.analyse("is this legit?", urls=["https://vvvevent.com/claim"])

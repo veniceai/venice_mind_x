@@ -42,16 +42,17 @@ def _fake_post(answers=None, *, status=200, exc=None, calls=None):
     return post
 
 
-def _answers(charged, filtered, complex_, private_info=0.01):
+def _answers(charged, filtered, complex_, private_info=0.01, about_bot=0.01):
     return {
         "charged": {"type": "noul", "noul": charged},
         "filtered": {"type": "noul", "noul": filtered},
         "complex": {"type": "noul", "noul": complex_},
         "private_info": {"type": "noul", "noul": private_info},
+        "about_bot": {"type": "noul", "noul": about_bot},
     }
 
 
-def test_route_sends_four_questions_to_clef(monkeypatch):
+def test_route_sends_five_questions_to_clef(monkeypatch):
     calls = []
     monkeypatch.setattr(router.requests, "post", _fake_post(_answers(0.05, 0.02, 0.9), calls=calls))
     r = router.route("integral of x^2 e^x", "X THREAD …", has_image=True)
@@ -59,8 +60,8 @@ def test_route_sends_four_questions_to_clef(monkeypatch):
     sent = calls[0]
     assert sent["url"] == Config.VENICE_DECISIONS_URL
     assert sent["json"]["model"] == "clef-api"
-    assert set(sent["json"]["questions"]) == {"charged", "filtered", "complex", "private_info"}
-    assert not r.decline
+    assert set(sent["json"]["questions"]) == {"charged", "filtered", "complex", "private_info", "about_bot"}
+    assert not r.decline and not r.about_self
     assert all(q["type"] == "noul" for q in sent["json"]["questions"].values())
     assert sent["json"]["state"] == {
         "question": "integral of x^2 e^x", "thread": "X THREAD …", "has_image": True, "image_text": "",
@@ -189,6 +190,12 @@ def test_windows_cover_every_character_and_keep_their_fields():
     assert len(cuts) > 1 and all(sum(map(len, c.values())) <= 40 for c in cuts)
     for field, text in parts.items():
         assert set("".join(c[field] for c in cuts)) == set(text)
+
+
+def test_questions_about_the_bot_are_flagged(monkeypatch):
+    monkeypatch.setattr(router.requests, "post", _fake_post(_answers(0.1, 0.1, 0.1, about_bot=0.97)))
+    r = router.route("what model are you?")
+    assert r.about_self and not r.decline and r.about_bot == 0.97
 
 
 def test_dox_requests_are_flagged_for_a_decline(monkeypatch):

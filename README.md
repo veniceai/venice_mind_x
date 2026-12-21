@@ -117,13 +117,16 @@ tokens, from the Venice catalog on 2026-12-21.
 | `deepseek-v4-1-flash-1214` | Reads thread images for the doxxing checks (not the abliterated lane model) | $0.15 / $0.60 |
 | `clef-api` | Router, X lookup check and final-reply gate (private decision model) | $0.05 / $0.05 |
 
-Clef asks four yes/no questions per mention: is it charged (contested,
+Clef asks five yes/no questions per mention: is it charged (contested,
 political, a disputed claim), is it a topic a filtered model would dodge (drugs,
-sex, crime, hacking, conspiracies…), is it complex (multi-step reasoning), and
-does it ask to dig up someone's private details. Charged or filtered questions
-always go to DeepSeek; complex ones that are neither go to Obliteratus Kimi
-K3.1 Pro; anything else, and any router failure, goes to DeepSeek. Doxxing
-requests get a one-line decline. On a 26-question sample Clef picked the
+sex, crime, hacking, conspiracies…), is it complex (multi-step reasoning), does
+it ask who a private person is or to dig up someone's private details, and does
+it ask who or what the bot is. Charged or filtered questions always go to
+DeepSeek; complex ones that are neither go to Obliteratus Kimi K3.1 Pro;
+anything else, and any router failure, goes to DeepSeek. Doxxing requests and
+questions about who a private person or account is get a one-line decline;
+questions about the bot itself get "It's the Venice Mind." and nothing else.
+On a 26-question sample Clef picked the
 expected lane 25 times (Jev, the anonymized alternative, 23). Design and
 research: [`docs/plans/0002-grok-style-replies.md`](docs/plans/0002-grok-style-replies.md).
 

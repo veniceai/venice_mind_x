@@ -42,6 +42,7 @@ _NOTES_RE = re.compile(r"\[NOTES\](.*?)\[/NOTES\]", re.DOTALL | re.IGNORECASE)
 
 _BANNED = ("Hey there!", "Hi!", "Hello!", "Stay safe", "Be careful", "Be mindful")
 _DECLINE = f"[FINAL_REPLY]{Config.DECLINE_PRIVATE_INFO}[/FINAL_REPLY]"
+_ABOUT_BOT = f"[FINAL_REPLY]{Config.ABOUT_BOT_REPLY}[/FINAL_REPLY]"
 
 # Keywords that indicate the query needs fresh web data
 _FRESH_DATA_KEYWORDS = (
@@ -542,8 +543,11 @@ def analyse(
     r = route(query, context, has_image, image_text=image_text)
     _trace["route"] = {
         "lane": r.lane, "charged": r.charged, "filtered": r.filtered,
-        "complex": r.complex, "private_info": r.private_info, "reason": r.reason,
+        "complex": r.complex, "private_info": r.private_info, "about_bot": r.about_bot, "reason": r.reason,
     }
+    if r.about_self:
+        logger.info(f"🪪 Asked about the bot itself: {query[:80]}")
+        return _ABOUT_BOT
     if r.decline:
         logger.warning(f"🔒 Declining a request for someone's private details: {query[:80]}")
         return _DECLINE
