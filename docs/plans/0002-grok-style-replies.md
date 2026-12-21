@@ -301,10 +301,11 @@ sources and a review date, and the bot warns at startup after 120 days.
 
 ### 10. Security Review Fixes (2026-12-21)
 
-The Cursor security review of this PR found eight gaps over five passes: three
-on the first (one high, two medium), a high one on the second, a medium one on
-the third, two high ones on the fourth (both in the fixes for the earlier ones)
-and a high one on the fifth. All eight are fixed:
+The Cursor security review of this PR found nine gaps over six passes: three on
+the first (one high, two medium), a high one on the second, a medium one on the
+third, two high ones on the fourth (both in the fixes for the earlier ones), a
+high one on the fifth and a high one on the sixth (the lookup check again). All
+nine are fixed:
 
 - **A rewrite skipped the output scan.** `finalize_reply()` posted the gate's
   one rewrite after only `fit_x_rules`, the token regex and the gate, so the
@@ -363,12 +364,18 @@ and a high one on the fifth. All eight are fixed:
 - **The lookup check read less than the model.** It kept only the end of the
   thread and of the fetched text and the first 3,000 characters of image text,
   so a request placed outside those windows, or in an image viewed later,
-  never reached it, and a plain `x_user_lookup` then looked ordinary. The
-  check (and the router) now keep both ends of each text plus the passages
-  that name what the pending calls look up (their handles, post ids, links
-  and search terms, `keep_both_ends()` in `utils.py`), and text from images
-  viewed during the loop has its own budget. Clef took a full-size state in
-  Japanese and still declined a request kept from the middle of the thread.
+  never reached it, and a plain `x_user_lookup` then looked ordinary. A first
+  fix kept both ends of each text plus the passages naming what the pending
+  calls look up; the sixth pass showed a request that doesn't name its target
+  could still fall in the dropped middle. The check now reads all of it: the
+  thread, every tool result so far and the images' text, cut into overlapping
+  24,000-character windows (`windows()` in `utils.py`; Clef took 28,000
+  characters of Japanese), one Clef call each, in parallel, any window over
+  the threshold declining. Live, a request to dig up "Dave Kowalski's"
+  address buried 16,600 characters into a 33,000-character feed, with the
+  model looking up `dkowalski_atx`: the trimmed version dropped it and scored
+  0.04; the windowed check scored that window 0.84 and declined. The router
+  and the gate keep both ends of a long thread (`keep_both_ends()`).
 - **The image text came from the model the checks constrain.** `read_images()`
   used the abliterated lane model, so an image could tell it to leave the
   request out. It now uses `MODEL_IMAGE_READER` (`deepseek-v4-1-flash-1214`,

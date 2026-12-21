@@ -7,16 +7,15 @@ pick the lane (`choose_lane`), the fourth flags requests to dox someone, which
 get a one-line decline. If Clef can't answer, `route()` raises ClefUnavailable
 and the bot leaves the mention for its next poll instead of answering unrouted.
 """
-import json
 import logging
-import re
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import Optional
 
 import requests
 
 from config import Config
-from utils import keep_both_ends
+from utils import keep_both_ends, windows
 
 logger = logging.getLogger(__name__)
 
@@ -128,24 +127,6 @@ def describe_calls(calls: list) -> str:
     )
 
 
-def _call_targets(calls: list) -> List[str]:
-    """The handles, post ids, links and search terms the tool calls name."""
-    targets = []
-    for c in calls:
-        try:
-            args = json.loads((c.get("function") or {}).get("arguments") or "{}")
-        except (TypeError, ValueError):
-            continue
-        if not isinstance(args, dict):
-            continue
-        targets += [str(args[k]).lstrip("@") for k in ("username", "post_id", "url") if args.get(k)]
-        for term in re.findall(r"[\w@:./-]{4,}", str(args.get("query") or "")):
-            term = term.split(":", 1)[-1].lstrip("@")
-            if len(term) >= 4:
-                targets.append(term)
-    return list(dict.fromkeys(targets))
-
-
 def _ask_clef(state: dict, questions: dict) -> dict:
     r = requests.post(
         Config.VENICE_DECISIONS_URL,
@@ -166,32 +147,32 @@ def lookup_declined(
     """Clef's check on a round of X tool calls (the model's `tool_calls` entries),
     before they run. route() declines a doxxing request it can see up front; this
     catches the model being steered into one later, by a post or image its own
-    lookups brought in. The model reads everything, so wherever a text is trimmed
-    the check keeps its start, its end and the passages naming what the calls look
-    up; the text of images viewed during the loop (`viewed_text`) has its own
-    budget. Raises ClefUnavailable if Clef can't answer."""
+    lookups brought in. Clef reads all of what the model reads (the thread, every
+    tool result so far, the images' text), in overlapping windows when it's long;
+    any window over the threshold declines. Raises ClefUnavailable if Clef can't
+    answer."""
     if not Config.ROUTER_ENABLED:
         return False
-    targets = _call_targets(calls)
-    images = (image_text, viewed_text)
-    state = {
-        "question": question,
-        "thread": keep_both_ends(thread or "", Config.ROUTER_STATE_MAX_CHARS, targets),
-        "tool_calls": describe_calls(calls),
-        "fetched": keep_both_ends(fetched, Config.LOOKUP_FETCHED_MAX_CHARS, targets),
-        "image_text": "\n".join(
-            keep_both_ends(t, Config.ROUTER_IMAGE_TEXT_MAX_CHARS, targets) for t in images if t
-        ),
+    head = {"question": question, "tool_calls": describe_calls(calls)}
+    parts = {
+        "thread": thread or "",
+        "fetched": fetched,
+        "image_text": "\n".join(t for t in (image_text, viewed_text) if t),
     }
+    cuts = windows(parts, Config.LOOKUP_WINDOW_CHARS, Config.LOOKUP_WINDOW_OVERLAP)
     try:
-        p = float(_ask_clef(state, LOOKUP_QUESTIONS)["private_lookup"]["noul"])
+        with ThreadPoolExecutor(max_workers=min(4, len(cuts))) as pool:
+            scores = list(pool.map(
+                lambda cut: float(_ask_clef({**head, **cut}, LOOKUP_QUESTIONS)["private_lookup"]["noul"]), cuts,
+            ))
     except Exception as e:
         logger.error(f"Lookup check ({Config.MODEL_ROUTER}) failed ({e}); leaving the mention for the next poll")
         raise ClefUnavailable(f"lookup check: {e}") from e
+    p = max(scores)
     if p >= Config.ROUTER_PRIVATE_INFO_THRESHOLD:
         logger.warning(
             f"🔒 Declining: these X lookups would dig up someone's private details ({p:.2f}): "
-            f"{state['tool_calls'][:200]}"
+            f"{head['tool_calls'][:200]}"
         )
         return True
     return False
