@@ -75,9 +75,11 @@ class Config:
     # Final-reply check against the prompt's HARD LINES (reply_gate.py).
     REPLY_GATE_ENABLED = os.getenv("REPLY_GATE_ENABLED", "true").lower() == "true"
     REPLY_GATE_THRESHOLD = 0.5
-    GATE_THREAD_MAX_CHARS = 6_000    # the gate's state: thread + sources + X posts + reply,
-    GATE_SOURCES_MAX_CHARS = 10_000  # inside Clef's 32,768-token limit; trusted sources and
-    GATE_X_POSTS_MAX_CHARS = 10_000  # fetched X posts get separate budgets
+    # The gate's state (thread + trusted sources + fetched X posts + reply) has to fit
+    # Clef's 32,768 tokens: checked live at these budgets with Japanese text (2026-12-21).
+    GATE_THREAD_MAX_CHARS = 6_000
+    GATE_SOURCES_MAX_CHARS = 20_000  # one web-search call brings ~10 citations, 10-17K chars
+    GATE_X_POSTS_MAX_CHARS = 10_000
 
     @classmethod
     def configured_models(cls) -> dict[str, str]:

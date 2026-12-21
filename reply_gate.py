@@ -10,7 +10,7 @@ as written). If the check itself errors it raises ClefUnavailable, so nothing
 posts unchecked; the bot retries the mention on its next poll.
 """
 import logging
-from typing import Optional
+from typing import Iterable, List, Optional, Union
 
 import requests
 
@@ -71,24 +71,59 @@ QUESTIONS = {
 }
 
 
-def _evidence(sources: str, x_posts: str) -> str:
-    """Trusted sources from the start, fetched X posts from the end, each within
-    its own budget: posts anyone can write never push the trusted ones out."""
-    kept = (sources[:Config.GATE_SOURCES_MAX_CHARS], x_posts[-Config.GATE_X_POSTS_MAX_CHARS:])
-    return "\n".join(part for part in kept if part)
+Evidence = Union[str, Iterable[str]]
 
 
-def crossed_line(reply: str, thread: str = "", sources: str = "", x_posts: str = "") -> Optional[str]:
+def _items(evidence: Evidence) -> List[str]:
+    """Evidence entries in order, each once: tool rounds return the same citations again."""
+    if isinstance(evidence, str):
+        evidence = [evidence]
+    return list(dict.fromkeys(e.strip() for e in evidence if e and e.strip()))
+
+
+def _fit(items: List[str], budget: int, *, newest: bool = False) -> str:
+    """Whole entries within `budget` characters, taken from the start, or from the end if `newest`."""
+    kept, used = [], 0
+    for item in (reversed(items) if newest else items):
+        if used + len(item) + 1 <= budget:
+            kept.append(item)
+            used += len(item) + 1
+    if not kept and items:  # a single entry longer than the whole budget
+        return items[-1][-budget:] if newest else items[0][:budget]
+    return "\n".join(reversed(kept) if newest else kept)
+
+
+def _evidence(sources: Evidence, x_posts: Evidence) -> str:
+    """The fact sheet, then web citations, then the newest fetched X posts, each
+    group on its own budget: posts anyone can write never push the trusted lines out."""
+    trusted = sorted(_items(sources), key=lambda line: not line.startswith("[fact sheet]"))
+    parts = (
+        _fit(trusted, Config.GATE_SOURCES_MAX_CHARS),
+        _fit(_items(x_posts), Config.GATE_X_POSTS_MAX_CHARS, newest=True),
+    )
+    return "\n".join(part for part in parts if part)
+
+
+def _thread(thread: str) -> str:
+    """Both ends of a long thread: the root as well as the posts nearest the mention."""
+    limit = Config.GATE_THREAD_MAX_CHARS
+    if len(thread) <= limit:
+        return thread
+    head = limit // 3
+    return f"{thread[:head]}\n[…]\n{thread[-(limit - head):]}"
+
+
+def crossed_line(reply: str, thread: str = "", sources: Evidence = "", x_posts: Evidence = "") -> Optional[str]:
     """The first check `reply` fails, or None. Raises ClefUnavailable if Clef can't answer.
 
     `sources` is the trusted evidence (fact sheet, web citations), `x_posts` the
-    posts the X tools fetched.
+    posts the X tools fetched: lists of entries, or one string each.
     """
     if not Config.REPLY_GATE_ENABLED or not reply:
         return None
     state = {
         "reply": reply,
-        "thread": thread[-Config.GATE_THREAD_MAX_CHARS:],
+        "thread": _thread(thread),
         "sources": _evidence(sources, x_posts),
     }
     try:

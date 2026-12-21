@@ -3,7 +3,7 @@ and the Clef gate, with one rewrite for the checks a rewrite can fix."""
 import logging
 from typing import Iterable, Optional, Tuple
 
-from reply_gate import crossed_line
+from reply_gate import Evidence, crossed_line
 from safety import is_censored, mentions_token_returns, scan_output
 from twitter_client import fit_x_rules
 from venice_api import rewrite_reply
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 
 
 def finalize_reply(
-    text: str, *, thread: str = "", sources: str = "", x_posts: str = "",
+    text: str, *, thread: str = "", sources: Evidence = "", x_posts: Evidence = "",
     participants: Iterable[str] = (), context_urls: Iterable[str] = (),
 ) -> Tuple[Optional[str], Optional[str]]:
     """Returns (reply to post, None) or (None, the check it failed).

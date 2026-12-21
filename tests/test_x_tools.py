@@ -116,6 +116,14 @@ def test_scam_links_in_fetched_posts_are_flagged():
     assert out["posts"][0]["scam_link_warning"] == ["https://vvvevent.com/claim"]
 
 
+def test_scam_links_past_a_long_posts_preview_are_flagged():
+    long = "Holders, read this. " * 20 + "https://t.co/zzz"
+    post = tweet(7, long[:270], 1, note=long,
+                 note_urls=[{"url": "https://t.co/zzz", "expanded_url": "https://vvvevent.com/claim"}])
+    out = _run(_box(client=FakeClient(search=resp([post], users=[ALICE]))), "x_keyword_search", query="vvv")
+    assert out["posts"][0]["scam_link_warning"] == ["https://vvvevent.com/claim"]
+
+
 def test_media_urls_are_listed_for_view_image():
     client = FakeClient(search=resp([tweet(7, "chart", 1, media_keys=["m"])], users=[ALICE],
                                     media_=[media("m", url="https://pbs.twimg.com/media/c.jpg")]))

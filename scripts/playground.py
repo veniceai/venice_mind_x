@@ -172,8 +172,8 @@ def run_reply(body):
             allowed_links = ctx.urls + ctx.permalinks + box.permalinks
             out["drafted"] = craft_tweet(analysis, use_vision=bool(ctx.images), context_urls=allowed_links)
             out["reply"], out["failed"] = finalize_reply(
-                out["drafted"], thread=ctx.render(), sources="\n".join(evidence),
-                x_posts="\n".join(box.evidence), participants=ctx.participants(),
+                out["drafted"], thread=ctx.render(), sources=evidence,
+                x_posts=box.evidence, participants=ctx.participants(),
                 context_urls=allowed_links)
     except ClefUnavailable as e:
         out["failed"] = f"Clef unavailable ({e}); the live bot would hold this mention and retry"

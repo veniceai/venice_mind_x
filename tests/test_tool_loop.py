@@ -238,6 +238,12 @@ def test_unreadable_images_mean_no_x_tools(venice, monkeypatch):
     assert "tools" not in fake.payloads[0]
 
 
+def test_a_blocked_link_gets_the_scam_warning_without_a_model_call(venice):
+    fake = venice({Config.MODEL_UNBIASED: [_answer("ok")]})
+    out = venice_api.analyse("is this legit?", urls=["https://vvvevent.com/claim"])
+    assert fake.payloads == [] and "venice.ai" in out
+
+
 def test_no_images_means_no_image_read(venice, monkeypatch):
     venice({Config.MODEL_UNBIASED: [_answer("ok")]})
     reads = []

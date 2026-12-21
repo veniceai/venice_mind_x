@@ -325,9 +325,9 @@ def run(sc, image_path):
                                toolbox=box, evidence=evidence)
             allowed_links = ctx.urls + ctx.permalinks + box.permalinks
             drafted = craft_tweet(analysis, use_vision=bool(ctx.images), context_urls=allowed_links)
-            final, failed = finalize_reply(drafted, thread=ctx.render(), sources="\n".join(evidence),
-                                           x_posts="\n".join(box.evidence),
-                                           participants=ctx.participants(), context_urls=allowed_links)
+            final, failed = finalize_reply(drafted, thread=ctx.render(), sources=evidence,
+                                           x_posts=box.evidence, participants=ctx.participants(),
+                                           context_urls=allowed_links)
         except ClefUnavailable as e:
             failed = f"clef_unavailable ({e})"
     finally:

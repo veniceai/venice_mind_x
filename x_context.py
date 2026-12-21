@@ -16,7 +16,7 @@ import tweepy
 
 from config import Config
 from image_processor import download_image
-from utils import extract_urls_from_entities
+from utils import extract_urls_from_entities, extract_urls_from_text
 
 logger = logging.getLogger(__name__)
 
@@ -60,6 +60,19 @@ def expand_links(text: str, tweet) -> str:
                 continue
             text = text.replace(short, "" if _MEDIA_LINK_RE.search(real) else real)
     return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+def post_urls(tweet, text: str) -> List[str]:
+    """Every link in a post, for the scam screen: its entities, a long post's
+    note_tweet entities (links past the 280-character preview) and any link
+    left in its expanded text."""
+    raw = getattr(tweet, "data", None)
+    note = raw.get("note_tweet") if isinstance(raw, dict) else None
+    urls = extract_urls_from_entities(getattr(tweet, "entities", None))
+    if isinstance(note, dict):
+        urls += extract_urls_from_entities(note.get("entities"))
+    urls += [u.rstrip(".,;:!?'\"") for u in extract_urls_from_text(text)]
+    return list(dict.fromkeys(urls))
 
 
 def _fmt_time(value) -> Optional[str]:
@@ -143,9 +156,10 @@ def post_from(tweet, includes: Optional[dict] = None, bot_id=None, *, with_quote
         if url:
             items.append({"type": m.type, "url": url})
 
+    text = expand_links(full_text(tweet), tweet)
     post = XPost(
         id=str(tweet.id),
-        text=expand_links(full_text(tweet), tweet),
+        text=text,
         username=getattr(user, "username", None),
         name=getattr(user, "name", None),
         created_at=_fmt_time(getattr(tweet, "created_at", None)),
@@ -154,7 +168,7 @@ def post_from(tweet, includes: Optional[dict] = None, bot_id=None, *, with_quote
         quote_of=quote_of,
         media=items,
         media_keys=keys,
-        urls=extract_urls_from_entities(getattr(tweet, "entities", None)),
+        urls=post_urls(tweet, text),
         mine=bool(bot_id) and author_id == str(bot_id),
     )
     if with_quote and quote_of and quote_of in tweets:

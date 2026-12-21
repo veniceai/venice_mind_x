@@ -301,8 +301,8 @@ sources and a review date, and the bot warns at startup after 120 days.
 
 ### 10. Security Review Fixes (2026-12-21)
 
-The Cursor security review of this PR found three gaps (one high, two medium).
-All three are fixed:
+The Cursor security review of this PR found four gaps: three on its first pass
+(one high, two medium) and a fourth, high, on the second. All four are fixed:
 
 - **A rewrite skipped the output scan.** `finalize_reply()` posted the gate's
   one rewrite after only `fit_x_rules`, the token regex and the gate, so the
@@ -325,9 +325,24 @@ All three are fixed:
 - **Fetched posts could push trusted sources out of the gate.** The gate kept
   the last 10,000 characters of fact-sheet lines, web citations and fetched X
   posts, in that order, so enough fetched posts (which anyone can write) left
-  it judging claims against those posts alone. Trusted sources and fetched
-  posts now have separate 10,000-character budgets (`GATE_SOURCES_MAX_CHARS`,
-  `GATE_X_POSTS_MAX_CHARS`): trusted sources from the start, posts from the end.
+  it judging claims against those posts alone; and it kept only the last 6,000
+  characters of the thread, so a long post dropped the root. Evidence now
+  reaches the gate as entries, each kept whole and once (tool rounds return
+  the same citations): fact-sheet lines first, then web citations, within
+  `GATE_SOURCES_MAX_CHARS`, and the newest fetched posts within their own
+  `GATE_X_POSTS_MAX_CHARS` (10,000). One web-search call brings about ten
+  citations of 10,000 to 17,000 characters in all (measured on the eval), so
+  the old 10,000 dropped some even before this; the trusted budget is now
+  20,000, and Clef took a full state at these budgets with Japanese thread and
+  posts. A long thread keeps its first third and its end.
+- **Links past a long post's preview skipped the scam screen.** A post's
+  links came from its top-level entities only, which cover the first 280
+  characters; a long post's later links sit in `note_tweet.entities`. Those
+  links reached the model's text (expanded) but not `screen_urls`, the
+  endorsement check in `scan_output` or the tools' `scam_link_warning`, so a
+  phishing link placed late in a long post skipped the canned scam reply.
+  `post_urls()` now takes a post's links from both entity sets and from its
+  expanded text.
 
 ## Cost per reply (estimate)
 

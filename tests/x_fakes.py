@@ -13,7 +13,7 @@ def media(key, type_="photo", url=None, preview=None):
 
 
 def tweet(tid, text, author_id, *, reply_to=None, quote_of=None, conversation_id=None,
-          media_keys=(), urls=(), note=None, created_at="2026-11-09T14:00:00.000Z"):
+          media_keys=(), urls=(), note=None, note_urls=(), created_at="2026-11-09T14:00:00.000Z"):
     refs = []
     if reply_to:
         refs.append(SimpleNamespace(type="replied_to", id=reply_to))
@@ -22,6 +22,8 @@ def tweet(tid, text, author_id, *, reply_to=None, quote_of=None, conversation_id
     raw = {"id": str(tid), "text": text}
     if note:
         raw["note_tweet"] = {"text": note}
+        if note_urls:
+            raw["note_tweet"]["entities"] = {"urls": list(note_urls)}
     return SimpleNamespace(
         id=tid, text=text, author_id=author_id, created_at=created_at,
         conversation_id=conversation_id or tid,

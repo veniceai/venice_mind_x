@@ -155,6 +155,21 @@ def test_post_from_handles_missing_includes():
     assert p.permalink == "https://x.com/i/web/status/9"
 
 
+def test_links_past_a_long_posts_preview_reach_the_scam_screen():
+    long = "Big news for holders. " * 20 + "Claim yours at https://t.co/zzz before it closes."
+    parent = tweet(101, long[:270] + "…", 2, note=long,
+                   note_urls=[{"url": "https://t.co/zzz", "expanded_url": "https://vvvevent.com/claim"}])
+    mention = tweet(102, "@venice_mind is this legit?", 3, reply_to=101, conversation_id=101)
+    ctx = build_context(FakeCache({101: resp(parent, users=[BOB])}), mention, {"users": [CAROL]}, bot_id=BOT_ID)
+    assert "https://vvvevent.com/claim" in ctx.posts[0].text
+    assert "https://vvvevent.com/claim" in ctx.urls
+
+
+def test_links_typed_into_a_post_without_entities_are_screened_too():
+    p = post_from(tweet(9, "see https://venice-airdrop.example/claim.", 77), None)
+    assert p.urls == ["https://venice-airdrop.example/claim"]
+
+
 def test_tco_links_expand_and_media_links_drop():
     mention = tweet(102, "@venice_mind is this real? https://t.co/aaa https://t.co/ppp", 3, urls=[
         {"url": "https://t.co/aaa", "expanded_url": "https://example.com/report"},

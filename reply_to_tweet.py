@@ -73,8 +73,8 @@ def main():
         allowed_links = ctx.urls + ctx.permalinks + toolbox.permalinks
         drafted = craft_tweet(analysis, use_vision=bool(ctx.images), context_urls=allowed_links)
         final, line = finalize_reply(
-            drafted, thread=ctx.render(), sources="\n".join(evidence),
-            x_posts="\n".join(toolbox.evidence), participants=ctx.participants(),
+            drafted, thread=ctx.render(), sources=evidence,
+            x_posts=toolbox.evidence, participants=ctx.participants(),
             context_urls=allowed_links,
         )
     except ClefUnavailable as e:

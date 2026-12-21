@@ -73,19 +73,46 @@ def test_gate_sees_thread_and_sources(monkeypatch):
 def test_fetched_posts_cannot_push_the_trusted_sources_out(monkeypatch):
     calls = []
     monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
-    posts = "\n".join(f"[X] @someone (2026-12-01): post {i} " + "x" * 1400 for i in range(40))
-    reply_gate.crossed_line("Yes.", sources="[fact sheet] US government: most likely a lab leak",
-                            x_posts=posts)
+    posts = [f"[X] @someone (2026-12-01): post {i} " + "x" * 1400 for i in range(40)]
+    trusted = ["[web] Reuters (2026-12-01): the report", "[fact sheet] US government: most likely a lab leak"]
+    reply_gate.crossed_line("Yes.", sources=trusted, x_posts=posts)
     sent = calls[0]["state"]["sources"]
-    assert sent.startswith("[fact sheet] US government: most likely a lab leak")
-    assert sent.endswith(posts[-200:])
+    assert sent.startswith("[fact sheet] US government: most likely a lab leak\n[web] Reuters")
+    assert sent.endswith(posts[-1]) and posts[0] not in sent
     assert len(sent) <= Config.GATE_SOURCES_MAX_CHARS + Config.GATE_X_POSTS_MAX_CHARS + 1
+
+
+def test_repeated_evidence_counts_once(monkeypatch):
+    calls = []
+    monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
+    reply_gate.crossed_line("Yes.", sources=["[web] A", "[web] B", "[web] A"], x_posts=["[X] p", "[X] p"])
+    assert calls[0]["state"]["sources"] == "[web] A\n[web] B\n[X] p"
+
+
+def test_trusted_entries_are_kept_whole(monkeypatch):
+    calls = []
+    monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
+    size = Config.GATE_SOURCES_MAX_CHARS // 3 - 20       # three fit, a fourth doesn't
+    web = [f"[web] source {i}: ".ljust(size, "w") for i in range(5)]
+    reply_gate.crossed_line("Yes.", sources=web)
+    assert calls[0]["state"]["sources"].split("\n") == web[:3]
+
+
+def test_a_long_thread_keeps_its_root_and_its_end(monkeypatch):
+    calls = []
+    monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
+    thread = "X THREAD (oldest first):\n[1] the root post " + "a" * 20_000 + " THE MENTION"
+    reply_gate.crossed_line("Yes.", thread=thread)
+    sent = calls[0]["state"]["thread"]
+    assert sent.startswith("X THREAD (oldest first):\n[1] the root post")
+    assert sent.endswith("THE MENTION")
+    assert len(sent) <= Config.GATE_THREAD_MAX_CHARS + 5
 
 
 def test_trusted_sources_keep_their_start_when_trimmed(monkeypatch):
     calls = []
     monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
-    sources = "[fact sheet] first " + "w" * 20_000
+    sources = "[fact sheet] first " + "w" * (2 * Config.GATE_SOURCES_MAX_CHARS)
     reply_gate.crossed_line("Yes.", sources=sources)
     assert calls[0]["state"]["sources"] == sources[:Config.GATE_SOURCES_MAX_CHARS]
 
