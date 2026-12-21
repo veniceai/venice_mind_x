@@ -52,7 +52,7 @@ def test_committed_snapshot_lists_every_configured_model():
 
 def test_validate_logs_critical_when_primary_missing(monkeypatch, caplog):
     monkeypatch.setattr(
-        vk, "get_models",
+        vk, "get_account_models",
         lambda: [{"id": mid} for mid in _all_ids() if mid != Config.MODEL_UNBIASED],
     )
     with caplog.at_level(logging.CRITICAL, logger="venice_knowledge"):
@@ -65,7 +65,7 @@ def test_validate_logs_critical_when_primary_missing(monkeypatch, caplog):
 
 def test_validate_logs_error_not_critical_for_a_fallback(monkeypatch, caplog):
     monkeypatch.setattr(
-        vk, "get_models",
+        vk, "get_account_models",
         lambda: [{"id": mid} for mid in _all_ids() if mid != Config.MODEL_ROUTER],
     )
     with caplog.at_level(logging.ERROR, logger="venice_knowledge"):
@@ -75,13 +75,13 @@ def test_validate_logs_error_not_critical_for_a_fallback(monkeypatch, caplog):
 
 
 def test_validate_returns_empty_when_all_present(monkeypatch):
-    monkeypatch.setattr(vk, "get_models", lambda: [{"id": mid} for mid in _all_ids()])
+    monkeypatch.setattr(vk, "get_account_models", lambda: [{"id": mid} for mid in _all_ids()])
     assert vk.validate_configured_models() == {}
 
 
 def test_validate_skips_when_model_list_undetermined(monkeypatch, caplog):
     # Empty available list → can't tell; must NOT report everything missing.
-    monkeypatch.setattr(vk, "get_models", lambda: [])
+    monkeypatch.setattr(vk, "get_account_models", lambda: [])
     with caplog.at_level(logging.WARNING, logger="venice_knowledge"):
         missing = vk.validate_configured_models()
     assert missing == {}

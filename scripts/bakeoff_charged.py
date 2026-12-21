@@ -59,8 +59,8 @@ def link_thread():
 
 
 def price(model):
-    from venice_knowledge import get_models
-    for m in get_models():
+    from venice_knowledge import get_account_models
+    for m in get_account_models():
         if m.get("id") == model:
             p = (m.get("model_spec") or {}).get("pricing") or {}
             return (p.get("input") or {}).get("usd") or 0, (p.get("output") or {}).get("usd") or 0

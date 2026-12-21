@@ -23,7 +23,8 @@ from safety import (
     is_censored,
 )
 from venice_knowledge import (
-    format_positions, get_models, position_evidence, relevant_faqs, relevant_positions, summarize_models,
+    format_positions, get_account_models, get_models, position_evidence, relevant_faqs, relevant_positions,
+    summarize_models,
 )
 
 logger = logging.getLogger(__name__)
@@ -143,8 +144,8 @@ def _is_model_question(text: str) -> bool:
 
 
 def _supports(model: str, capability: str, default: bool) -> bool:
-    """Capability flag from the Venice model catalog (6h cache, snapshot fallback)."""
-    for m in get_models():
+    """Capability flag from the catalog for the bot's key (6h cache, snapshot fallback)."""
+    for m in get_account_models():
         if m.get("id") == model:
             value = ((m.get("model_spec") or {}).get("capabilities") or {}).get(capability)
             return default if value is None else bool(value)

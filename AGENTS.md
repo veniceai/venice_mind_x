@@ -42,7 +42,7 @@ JSON file. It is deployed as a plain `python main.py` process.
 | `x_tools.py` | `XToolbox`: the model's X tools (`x_thread_fetch`, `x_keyword_search`, `x_user_lookup`, `view_image`). Never raises; screens fetched posts for injection. |
 | `safety.py` | Anti-scam URL screening, prompt-injection detection, output scanning, censorship detection. Pure functions, no I/O. |
 | `contested_facts.json` | **Editorial.** The team's sourced framing for contested topics (today: COVID-19 origin). Injected as SOURCED POSITIONS when a question matches; its positions count as evidence for the gate. Every position needs a source and a date; the bot warns at startup when an entry's review is over 120 days old. |
-| `venice_knowledge.py` | FAQ snapshot loader + keyword relevance ("crude RAG") and the live models API (6h TTL, snapshot fallback). |
+| `venice_knowledge.py` | FAQ snapshot loader + keyword relevance ("crude RAG") and the live models API (6h TTL, snapshot fallback): `get_models()` is the public catalog, the only list a prompt sees; `get_account_models()` is the bot key's catalog, for checking the configured models. |
 | `twitter_client.py` | Thin tweepy wrappers: `get_mentions` (user context, for Owned Read pricing), `reply_to_tweet`, `get_tweet_by_id`, search, user lookup; `fit_x_rules` (one cashtag, @mentions only of thread participants). |
 | `clients.py` | Constructs the authenticated tweepy client. |
 | `image_processor.py` | Downloads the first photo attached to a tweet. |
@@ -103,6 +103,14 @@ builder and the tool loop without needing credentials.
   …). Startup validation logs CRITICAL if the unbiased model disappears, ERROR
   for the others (plan 0001). Keep `venice_models.json` fresh so the check
   still works when the live fetch fails.
+- **Only the public model list may reach a prompt.** The catalog for the bot's
+  key also lists models Venice hasn't released (staff and beta models, provider
+  routes). `get_models()` fetches the public catalog without a key, and it is
+  what `analyse()` shows the model; `get_account_models()` is for
+  `validate_configured_models()` and `_supports()` only. The committed snapshot
+  is the public catalog plus any configured model it lacks, marked
+  `account_only`, because this repo is public; `scripts/fetch_venice_data.py`
+  builds it that way.
 - **The uncensored model is abliterated.** It barely refuses, so the prompt's
   HARD LINES are backed in code: the router declines doxxing requests before
   any model runs, and `reply_gate.py` checks every final reply. Don't remove

@@ -315,6 +315,16 @@ def test_a_real_venice_question_still_gets_the_faq(venice):
     assert "AUTHORITATIVE VENICE FACTS" in fake.payloads[0]["messages"][-1]["content"]
 
 
+def test_model_questions_only_see_the_public_catalog(venice, monkeypatch):
+    monkeypatch.setattr(venice_api, "get_models", lambda: [{"id": "public-model"}])
+    monkeypatch.setattr(venice_api, "get_account_models",
+                        lambda: [{"id": "public-model"}, {"id": "unreleased-model"}])
+    fake = venice({Config.MODEL_UNBIASED: [_answer("ok")]})
+    venice_api.analyse("which models does venice have?")
+    text = fake.payloads[0]["messages"][-1]["content"]
+    assert "public-model" in text and "unreleased-model" not in text
+
+
 def test_crafter_runs_on_deepseek_without_web(venice):
     fake = venice({Config.MODEL_UNBIASED: [_answer("short reply")]})
     out = venice_api.craft_tweet("no final reply block here " * 30)

@@ -792,7 +792,8 @@
             "usd": 0.6
           }
         }
-      }
+      },
+      "account_only": true
     },
     {
       "id": "deepseek-v4-1-flash-uncensored",

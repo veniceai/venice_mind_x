@@ -80,6 +80,9 @@ python scripts/fetch_venice_data.py   # rewrites venice_faqs.json + venice_model
 
 Run it manually or via cron. Model data is also fetched live at runtime (6h
 cache); the snapshot is the offline fallback. Commit the updated JSON files.
+Both come from the public catalog, fetched without a key. The key only looks up
+a configured model the public catalog doesn't list (a beta model), so models
+Venice hasn't released stay out of replies and out of this repo.
 
 ## Project Structure
 
