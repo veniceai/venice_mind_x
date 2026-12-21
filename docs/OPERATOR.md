@@ -65,8 +65,8 @@ is told those tools are unavailable.
 
   | Model | Role |
   |---|---|
-  | `deepseek-v4-1-flash-1017-uncensored` | Uncensored, unbiased lane (default), tweet rewrite |
-  | `kimi-k3` | Complex lane |
+  | `deepseek-v4-1-flash-1214-uncensored` | Unbiased lane (default), tweet rewrite. Beta and not in the public catalog: check the key can call it |
+  | `obliteratus-kimi-k3-1-pro` | Complex lane |
   | `deepseek-v4-1-flash-uncensored` | Fallback |
   | `venice-uncensored-1-2` | Last resort |
   | `clef-api` | Router and final-reply gate, via `POST /api/v1/decisions` (Beta) |
@@ -101,7 +101,9 @@ within a few minutes, and resumes when the file is deleted. Mentions older than
 
 ## 4. What a reply costs
 
-From the X rate card and Venice's pricing page, 2026-11-10.
+From the X rate card and Venice's pricing page, 2026-11-10. The lane models'
+prices and per-reply figures are from the Venice catalog and an eval run on
+2026-12-21.
 
 | Item | Unit price | Typical reply | Heavy reply |
 |---|---|---|---|
@@ -110,8 +112,8 @@ From the X rate card and Venice's pricing page, 2026-11-10.
 | X: tool calls (max 4) | search up to 10 posts × $0.005; user lookup $0.010 + 5 posts | $0 | $0.20 |
 | X: the reply | $0.010 summoned ($0.200 with a URL; the prompt keeps links out) | $0.010 | $0.010 |
 | Venice: Clef route + gate | $0.05 per 1M tokens | under $0.001 | under $0.001 |
-| Venice: DeepSeek lane | $0.33 / $1.32 per 1M tokens, 1–4 calls | $0.005 | $0.02 |
-| Venice: Kimi K3 lane (math, code) | $3.75 / $18.75 per 1M tokens | $0.03–0.08 | $0.30 |
+| Venice: DeepSeek lane | $0.15 / $0.60 per 1M tokens, 1–4 calls | $0.002 | $0.005 |
+| Venice: Obliteratus Kimi K3.1 Pro lane (math, code) | $2.00 / $10.00 per 1M tokens | $0.01–0.02 | $0.15 |
 | Venice: web search | $0.01 per search, per analysis call | $0.01 | $0.04 |
 
 A typical DeepSeek reply comes to about $0.03–0.04; a heavy one with four X tool

@@ -1,8 +1,8 @@
 """
 Configuration for Venice X Bot (@venice_mind).
-Updated Nov 2026 — Clef routes each mention to DeepSeek V4.1 Flash 1017 Uncensored
-(uncensored lane) or Kimi K3 (complex lane); X context and tools follow @grok
-(docs/plans/0002-grok-style-replies.md).
+Updated Dec 2026 — Clef routes each mention to DeepSeek V4.1 Flash 1214 Uncensored
+(unbiased lane) or Obliteratus Kimi K3.1 Pro (complex lane); X context and tools
+follow @grok (docs/plans/0002-grok-style-replies.md).
 """
 import os
 from dotenv import load_dotenv
@@ -37,17 +37,18 @@ class Config:
     # ── Model Lanes ──────────────────────────────────────────────
     # The router (router.py) sends each mention down one of two lanes. Every
     # model below is private and supports vision + function calling (catalog,
-    # 2026-11-10). Prices are per 1M input/output tokens.
+    # 2026-12-21). Prices are per 1M input/output tokens.
     # Unbiased lane — most X questions: claims, news, politics, culture.
-    MODEL_UNBIASED = "deepseek-v4-1-flash-1017-uncensored"  # $0.33/$1.32, 1M ctx
+    # Beta: the catalog lists it only to keys that can call it, not publicly.
+    MODEL_UNBIASED = "deepseek-v4-1-flash-1214-uncensored"  # $0.15/$0.60, 1M ctx
     # Complex lane — math, code, technical deep-dives that aren't contested.
-    MODEL_COMPLEX = "kimi-k3"                               # $3.75/$18.75, 1M ctx
+    MODEL_COMPLEX = "obliteratus-kimi-k3-1-pro"             # $2/$10, 1M ctx
     # Next in line when a lane's model errors or refuses.
     MODEL_FALLBACK = "deepseek-v4-1-flash-uncensored"       # $0.33/$1.32, 1M ctx
     MODEL_LAST_RESORT = "venice-uncensored-1-2"             # $0.20/$0.90, 128K ctx
 
     # Reasoning effort per call site; only sent to models whose catalog entry
-    # has supportsReasoningEffort. Kimi K3 defaults to "max" if unset.
+    # has supportsReasoningEffort.
     REASONING_EFFORT_UNBIASED = "high"
     REASONING_EFFORT_COMPLEX = "high"
     REASONING_EFFORT_CRAFTER = "low"

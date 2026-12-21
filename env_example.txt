@@ -14,7 +14,7 @@ X_PREMIUM_ENABLED=false
 # Log the reply that would be posted instead of posting it
 DRY_RUN=false
 
-# Route each mention with Clef (false: every mention goes to the uncensored DeepSeek lane)
+# Route each mention with Clef (false: every mention goes to the DeepSeek lane)
 ROUTER_ENABLED=true
 
 # Check the final reply against the hard lines before posting (false: skip the check)

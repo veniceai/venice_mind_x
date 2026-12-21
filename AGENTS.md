@@ -34,7 +34,7 @@ JSON file. It is deployed as a plain `python main.py` process.
 | `bot.py` | Core loop: poll mentions → filter → gather thread context → generate → reply. Rate limiting, anti-spam, backoff, `DRY_RUN`, the `PAUSED` file check on every loop, and one reply-log record per handled mention. |
 | `reply_log.py` | `log_reply()`: appends a JSON line to `logs/replies.jsonl` (route, models, cost, gate result, reply, posted). Never raises. The trace it logs comes from `venice_api.get_trace()`. |
 | `config.py` | **Single source of truth** for settings, model IDs, and the two system prompts (`ANALYST_PROMPT`, `CRAFTER_PROMPT`). |
-| `router.py` | One Clef call (`POST /decisions`, four yes/no questions) per mention → uncensored lane (DeepSeek) or complex lane (Kimi K3), or a decline for doxxing requests. `choose_lane` is pure. Raises `ClefUnavailable` when Clef can't answer; the bot then holds the mention for the next poll (up to `CLEF_MAX_ATTEMPTS`). |
+| `router.py` | One Clef call (`POST /decisions`, four yes/no questions) per mention → unbiased lane (DeepSeek) or complex lane (Obliteratus Kimi K3.1 Pro), or a decline for doxxing requests. `choose_lane` is pure. Raises `ClefUnavailable` when Clef can't answer; the bot then holds the mention for the next poll (up to `CLEF_MAX_ATTEMPTS`). |
 | `reply_gate.py` | Clef check of the final reply, with the thread and evidence (web citations, fetched posts): the four hard lines, unsupported claims about real people or recent events, speculation or insinuation about anyone's health, private life or alleged wrongdoing (public figures included), VVV/DIEM returns. Raises `ClefUnavailable` (logged at ERROR) when Clef can't answer, so nothing posts unchecked. |
 | `finalize.py` | `finalize_reply()`: `fit_x_rules`, the `mentions_token_returns` regex backstop, the gate; one rewrite for an unsupported claim or a token-return figure, otherwise not posted. |
 | `venice_api.py` | Venice chat-completion calls. The two-pass `analyse()` + `craft_tweet()` pipeline, the function-calling tool loop, and the per-lane model cascade. |
@@ -135,8 +135,6 @@ builder and the tool loop without needing credentials.
   conversation. `fit_x_rules` handles the last two; keep it on the post path.
   A post with a URL costs $0.20 instead of $0.01, which is why the prompt keeps
   links out.
-- **Kimi K3 defaults to `max` reasoning effort.** `REASONING_EFFORT_COMPLEX`
-  sets it; dropping that line makes the complex lane much slower and pricier.
 - **X tools depend on the account's X API plan.** Recent search and user lookup
   can 403; the toolbox then reports the tool as unavailable for the rest of
   that reply. Every X read (thread walk hops, tool results) costs on

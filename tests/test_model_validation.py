@@ -28,8 +28,8 @@ def test_configured_models_cover_every_role():
     assert set(roles) == {
         "MODEL_UNBIASED", "MODEL_COMPLEX", "MODEL_FALLBACK", "MODEL_LAST_RESORT", "MODEL_ROUTER",
     }
-    assert roles["MODEL_UNBIASED"] == "deepseek-v4-1-flash-1017-uncensored"
-    assert roles["MODEL_COMPLEX"] == "kimi-k3"
+    assert roles["MODEL_UNBIASED"] == "deepseek-v4-1-flash-1214-uncensored"
+    assert roles["MODEL_COMPLEX"] == "obliteratus-kimi-k3-1-pro"
     assert roles["MODEL_ROUTER"] == "clef-api"
 
 

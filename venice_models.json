@@ -27,6 +27,30 @@
       }
     },
     {
+      "id": "abliteration-abliterated-model-large-flash-v2",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "Abliterated Large Flash v2",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": false,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 1.25
+          },
+          "output": {
+            "usd": 2.5
+          }
+        }
+      }
+    },
+    {
       "id": "abliteration-abliterated-model-large-v2",
       "type": "text",
       "context_length": 1000000,
@@ -166,6 +190,30 @@
           },
           "output": {
             "usd": 1.75
+          }
+        }
+      }
+    },
+    {
+      "id": "amazon-ergo-1-0",
+      "type": "text",
+      "context_length": 1048568,
+      "model_spec": {
+        "name": "Amazon Ergo 1.0",
+        "availableContextTokens": 1048568,
+        "capabilities": {
+          "supportsVision": false,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": false,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 1
+          },
+          "output": {
+            "usd": 3
           }
         }
       }
@@ -387,30 +435,6 @@
       }
     },
     {
-      "id": "claude-opus-4-8-fast",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Claude Opus 4.8 Fast",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 10
-          },
-          "output": {
-            "usd": 50
-          }
-        }
-      }
-    },
-    {
       "id": "claude-opus-5",
       "type": "text",
       "context_length": 1000000,
@@ -579,30 +603,6 @@
       }
     },
     {
-      "id": "clef",
-      "type": "decision",
-      "context_length": null,
-      "model_spec": {
-        "name": "Clef (System One)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.05
-          },
-          "output": {
-            "usd": 0
-          }
-        }
-      }
-    },
-    {
       "id": "clef-api",
       "type": "decision",
       "context_length": null,
@@ -627,30 +627,6 @@
       }
     },
     {
-      "id": "davinci-magihuman-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "DaVinci MagiHuman",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "deepseek-v3.2",
       "type": "text",
       "context_length": 160000,
@@ -666,10 +642,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.33
+            "usd": 0.26
           },
           "output": {
-            "usd": 0.48
+            "usd": 0.38
           }
         }
       }
@@ -714,58 +690,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.3
+            "usd": 0.22
           },
           "output": {
-            "usd": 1.2
-          }
-        }
-      }
-    },
-    {
-      "id": "deepseek-v4-1-flash-1017-makora",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "DeepSeek V4.1 Flash 1017 (Makora)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.1875
-          },
-          "output": {
-            "usd": 1.5
-          }
-        }
-      }
-    },
-    {
-      "id": "deepseek-v4-1-flash-1017-pearl",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "DeepSeek V4.1 Flash 1017 (Pearl)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.0625
-          },
-          "output": {
-            "usd": 0.375
+            "usd": 0.89
           }
         }
       }
@@ -786,10 +714,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 3
+            "usd": 1.5
           },
           "output": {
-            "usd": 12
+            "usd": 6
           }
         }
       }
@@ -819,11 +747,11 @@
       }
     },
     {
-      "id": "deepseek-v4-1-flash-baseten",
+      "id": "deepseek-v4-1-flash-1214",
       "type": "text",
       "context_length": 1000000,
       "model_spec": {
-        "name": "DeepSeek V4.1 Flash (Baseten)",
+        "name": "DeepSeek V4.1 Flash (1214)",
         "availableContextTokens": 1000000,
         "capabilities": {
           "supportsVision": true,
@@ -834,21 +762,21 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.375
+            "usd": 0.15
           },
           "output": {
-            "usd": 1.5
+            "usd": 0.6
           }
         }
       }
     },
     {
-      "id": "deepseek-v4-1-flash-lithos",
+      "id": "deepseek-v4-1-flash-1214-uncensored",
       "type": "text",
-      "context_length": 1048576,
+      "context_length": 1000000,
       "model_spec": {
-        "name": "DeepSeek V4.1 Flash (LithosAI)",
-        "availableContextTokens": 1048576,
+        "name": "DeepSeek V4.1 Flash 1214 Uncensored",
+        "availableContextTokens": 1000000,
         "capabilities": {
           "supportsVision": true,
           "supportsReasoning": true,
@@ -858,34 +786,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.1875
+            "usd": 0.15
           },
           "output": {
-            "usd": 0.75
-          }
-        }
-      }
-    },
-    {
-      "id": "deepseek-v4-1-flash-ultra-lithos",
-      "type": "text",
-      "context_length": 1048576,
-      "model_spec": {
-        "name": "DeepSeek V4.1 Flash Ultra (LithosAI)",
-        "availableContextTokens": 1048576,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.4375
-          },
-          "output": {
-            "usd": 1.75
+            "usd": 0.6
           }
         }
       }
@@ -987,30 +891,6 @@
       }
     },
     {
-      "id": "deepseek-v4-flash-byteplus",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "DeepSeek V4 Flash (BytePlus)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.17
-          },
-          "output": {
-            "usd": 0.35
-          }
-        }
-      }
-    },
-    {
       "id": "deepseek-v4-pro",
       "type": "text",
       "context_length": 1000000,
@@ -1059,11 +939,35 @@
       }
     },
     {
-      "id": "deepseek-v4-pro-byteplus",
+      "id": "depth-anything-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Depth Anything Video",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "e2ee-deepseek-v4-1-flash-1017",
       "type": "text",
       "context_length": 1000000,
       "model_spec": {
-        "name": "DeepSeek V4 Pro (BytePlus)",
+        "name": "DeepSeek V4.1 Flash 1017",
         "availableContextTokens": 1000000,
         "capabilities": {
           "supportsVision": false,
@@ -1074,10 +978,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 1.73
+            "usd": 0.3
           },
           "output": {
-            "usd": 3.796
+            "usd": 1.2
           }
         }
       }
@@ -1107,30 +1011,6 @@
       }
     },
     {
-      "id": "e2ee-deepseek-v4-flash",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "DeepSeek V4 Flash",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.182
-          },
-          "output": {
-            "usd": 0.373
-          }
-        }
-      }
-    },
-    {
       "id": "e2ee-gemma-4-26b-a4b-uncensored-p",
       "type": "text",
       "context_length": 64000,
@@ -1150,30 +1030,6 @@
           },
           "output": {
             "usd": 0.88
-          }
-        }
-      }
-    },
-    {
-      "id": "e2ee-glm-5-2-p",
-      "type": "text",
-      "context_length": 524288,
-      "model_spec": {
-        "name": "GLM 5.2",
-        "availableContextTokens": 524288,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.75
-          },
-          "output": {
-            "usd": 5.75
           }
         }
       }
@@ -1227,59 +1083,11 @@
       }
     },
     {
-      "id": "e2ee-gpt-oss-120b-p",
-      "type": "text",
-      "context_length": 128000,
-      "model_spec": {
-        "name": "GPT OSS 120B",
-        "availableContextTokens": 128000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": false,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.13
-          },
-          "output": {
-            "usd": 0.65
-          }
-        }
-      }
-    },
-    {
-      "id": "e2ee-kimi-k2-6",
-      "type": "text",
-      "context_length": 262144,
-      "model_spec": {
-        "name": "Kimi K2.6",
-        "availableContextTokens": 262144,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.87
-          },
-          "output": {
-            "usd": 4.12
-          }
-        }
-      }
-    },
-    {
-      "id": "e2ee-kimi-k3-p",
+      "id": "e2ee-kimi-k3-1-pro-p",
       "type": "text",
       "context_length": 1000000,
       "model_spec": {
-        "name": "Kimi K3",
+        "name": "Kimi K3.1 Pro",
         "availableContextTokens": 1000000,
         "capabilities": {
           "supportsVision": true,
@@ -1290,10 +1098,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 3.75
+            "usd": 2.5
           },
           "output": {
-            "usd": 18.75
+            "usd": 12.5
           }
         }
       }
@@ -1635,30 +1443,6 @@
       }
     },
     {
-      "id": "fabric-1-0-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Fabric 1.0 (VEED)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "fal-ai/wizper",
       "type": "asr",
       "context_length": null,
@@ -1760,6 +1544,246 @@
       "context_length": null,
       "model_spec": {
         "name": "Flux 2 Pro",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-fast-image-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1 Fast",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-fast-reference-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1 Fast",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-fast-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1 Fast",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-image",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-image-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-image-fast",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1 Fast",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-image-fast-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1 Fast",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-image-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-reference-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "flux-3-1-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Flux 3.1",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -1899,59 +1923,11 @@
       }
     },
     {
-      "id": "flux-3-keyframes-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Flux 3 Keyframes",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "flux-3-max-image-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
         "name": "Flux 3 Max",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "flux-3-max-keyframes-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Flux 3 Max Keyframes",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -2043,30 +2019,6 @@
       }
     },
     {
-      "id": "gemini-3-1-pro-preview-gcp",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Gemini 3.1 Pro Preview (GCP)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 2.5
-          },
-          "output": {
-            "usd": 15
-          }
-        }
-      }
-    },
-    {
       "id": "gemini-3-5-flash",
       "type": "text",
       "context_length": 1000000,
@@ -2091,30 +2043,6 @@
       }
     },
     {
-      "id": "gemini-3-5-flash-gcp",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Gemini 3.5 Flash (GCP)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.55
-          },
-          "output": {
-            "usd": 9.45
-          }
-        }
-      }
-    },
-    {
       "id": "gemini-3-5-flash-lite",
       "type": "text",
       "context_length": 1000000,
@@ -2124,7 +2052,7 @@
         "capabilities": {
           "supportsVision": true,
           "supportsReasoning": true,
-          "supportsReasoningEffort": false,
+          "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
           "supportsWebSearch": true
         },
@@ -2148,7 +2076,7 @@
         "capabilities": {
           "supportsVision": true,
           "supportsReasoning": true,
-          "supportsReasoningEffort": false,
+          "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
           "supportsWebSearch": true
         },
@@ -2172,7 +2100,7 @@
         "capabilities": {
           "supportsVision": true,
           "supportsReasoning": true,
-          "supportsReasoningEffort": false,
+          "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
           "supportsWebSearch": true
         },
@@ -2196,7 +2124,7 @@
         "capabilities": {
           "supportsVision": true,
           "supportsReasoning": true,
-          "supportsReasoningEffort": false,
+          "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
           "supportsWebSearch": true
         },
@@ -2235,30 +2163,6 @@
       }
     },
     {
-      "id": "gemini-3-flash-preview-gcp",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Gemini 3 Flash Preview (GCP)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.7
-          },
-          "output": {
-            "usd": 3.75
-          }
-        }
-      }
-    },
-    {
       "id": "gemini-4-argon",
       "type": "text",
       "context_length": 1000000,
@@ -2268,16 +2172,88 @@
         "capabilities": {
           "supportsVision": true,
           "supportsReasoning": true,
-          "supportsReasoningEffort": false,
+          "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
           "supportsWebSearch": true
         },
         "pricing": {
           "input": {
-            "usd": 2.5
+            "usd": 5
           },
           "output": {
-            "usd": 12.5
+            "usd": 25
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-4-carbon",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "Gemini 4 Carbon",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 5
+          },
+          "output": {
+            "usd": 25
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "Gemini 4 Hydrogen",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 1.875
+          },
+          "output": {
+            "usd": 9.375
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-4-neon",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "Gemini 4 Neon",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 3.75
+          },
+          "output": {
+            "usd": 18.75
           }
         }
       }
@@ -2302,6 +2278,30 @@
           },
           "output": {
             "usd": 0.25
+          }
+        }
+      }
+    },
+    {
+      "id": "gemini-helium",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "Gemini Helium",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 1.875
+          },
+          "output": {
+            "usd": 9.375
           }
         }
       }
@@ -2475,38 +2475,14 @@
       }
     },
     {
-      "id": "gemma-4-uncensored",
+      "id": "glm-5-3-flash-uncensored",
       "type": "text",
-      "context_length": 256000,
+      "context_length": 1048576,
       "model_spec": {
-        "name": "Gemma 4 Uncensored",
-        "availableContextTokens": 256000,
+        "name": "GLM 5.3 Flash Uncensored",
+        "availableContextTokens": 1048576,
         "capabilities": {
           "supportsVision": true,
-          "supportsReasoning": false,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.1625
-          },
-          "output": {
-            "usd": 0.5
-          }
-        }
-      }
-    },
-    {
-      "id": "glm-5-2-baseten",
-      "type": "text",
-      "context_length": 524288,
-      "model_spec": {
-        "name": "GLM 5.2 (Baseten)",
-        "availableContextTokens": 524288,
-        "capabilities": {
-          "supportsVision": false,
           "supportsReasoning": true,
           "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
@@ -2514,82 +2490,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 1.75
+            "usd": 0.165
           },
           "output": {
-            "usd": 5.5
-          }
-        }
-      }
-    },
-    {
-      "id": "glm-5-2-byteplus",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "GLM 5.2 (BytePlus)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.75
-          },
-          "output": {
-            "usd": 5.5
-          }
-        }
-      }
-    },
-    {
-      "id": "glm-5-2-wafer",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "GLM 5.2 (Wafer)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.75
-          },
-          "output": {
-            "usd": 5.5
-          }
-        }
-      }
-    },
-    {
-      "id": "google-diffusiongemma-26b-a4b-it",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "DiffusionGemma 26B A4B",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.25
-          },
-          "output": {
-            "usd": 0.25
+            "usd": 0.55
           }
         }
       }
@@ -2662,54 +2566,6 @@
           },
           "output": {
             "usd": 0.36
-          }
-        }
-      }
-    },
-    {
-      "id": "gpt-image-1-5",
-      "type": "image",
-      "context_length": null,
-      "model_spec": {
-        "name": "GPT Image 1.5",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "gpt-image-1-5-edit",
-      "type": "inpaint",
-      "context_length": null,
-      "model_spec": {
-        "name": "GPT Image 1.5",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
           }
         }
       }
@@ -2816,54 +2672,6 @@
       "context_length": null,
       "model_spec": {
         "name": "GPT Image 2.5 Sunburst",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "gpt-image-2-5-sunburst-edit-next",
-      "type": "inpaint",
-      "context_length": null,
-      "model_spec": {
-        "name": "GPT Image 2.5 Sunburst Edit Next",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "gpt-image-2-5-sunburst-next",
-      "type": "image",
-      "context_length": null,
-      "model_spec": {
-        "name": "GPT Image 2.5 Sunburst Next",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -3142,30 +2950,6 @@
           },
           "output": {
             "usd": 6.8
-          }
-        }
-      }
-    },
-    {
-      "id": "grok-build-0-1",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Grok Build 0.1",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1
-          },
-          "output": {
-            "usd": 2
           }
         }
       }
@@ -3651,11 +3435,11 @@
       }
     },
     {
-      "id": "heygen-video-image-to-video",
+      "id": "happywan-extend-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "HeyGen Video",
+        "name": "HappyWan Extend",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -3675,11 +3459,11 @@
       }
     },
     {
-      "id": "heygen-video-reference-to-video",
+      "id": "happywan-image-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "HeyGen Video Reference",
+        "name": "HappyWan",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -3699,11 +3483,179 @@
       }
     },
     {
-      "id": "heygen-video-text-to-video",
+      "id": "happywan-prime-extend-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "HeyGen Video",
+        "name": "HappyWan Prime Extend",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-prime-image-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan Prime",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-prime-reference-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan Prime Reference",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-prime-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan Prime",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-prime-video-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan Prime Edit",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-reference-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan Reference",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "happywan-video-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "HappyWan Edit",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -3747,179 +3699,11 @@
       }
     },
     {
-      "id": "hunyuan3d-v2-1-image-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v2.1",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hunyuan3d-v2-image-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v2",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hunyuan3d-v2-multi-view-image-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v2 Multi-View",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hunyuan3d-v3-1-pro-image-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v3.1 Pro",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hunyuan3d-v3-1-pro-text-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v3.1 Pro (Text)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hunyuan3d-v3-1-rapid-image-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v3.1 Rapid",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hunyuan3d-v3-1-rapid-text-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hunyuan 3D v3.1 Rapid (Text)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "hy4-preview",
+      "id": "hy4",
       "type": "text",
       "context_length": 1048576,
       "model_spec": {
-        "name": "Hy4 Preview",
+        "name": "Hy4",
         "availableContextTokens": 1048576,
         "capabilities": {
           "supportsVision": false,
@@ -4011,6 +3795,78 @@
       }
     },
     {
+      "id": "ideogram-v4-6",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "Ideogram V4.6",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "ideogram-v4-6-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "Ideogram V4.6",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "inkling-2-mini",
+      "type": "text",
+      "context_length": 524288,
+      "model_spec": {
+        "name": "Inkling 2 Mini",
+        "availableContextTokens": 524288,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 0.12
+          },
+          "output": {
+            "usd": 0.5
+          }
+        }
+      }
+    },
+    {
       "id": "jev-latest",
       "type": "decision",
       "context_length": null,
@@ -4035,155 +3891,11 @@
       }
     },
     {
-      "id": "kandinsky-6-lite-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Kandinsky 6 Lite",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "kandinsky-6-lite-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Kandinsky 6 Lite",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "kandinsky-6-pro-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Kandinsky 6 Pro",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "kandinsky-6-pro-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Kandinsky 6 Pro",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "kimi-k2-5",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Kimi K2.5",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.56
-          },
-          "output": {
-            "usd": 3.5
-          }
-        }
-      }
-    },
-    {
       "id": "kimi-k2-6",
       "type": "text",
       "context_length": 256000,
       "model_spec": {
         "name": "Kimi K2.6",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.75
-          },
-          "output": {
-            "usd": 3.5
-          }
-        }
-      }
-    },
-    {
-      "id": "kimi-k2-7-code",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Kimi K2.7 Code",
         "availableContextTokens": 256000,
         "capabilities": {
           "supportsVision": true,
@@ -4275,54 +3987,6 @@
       }
     },
     {
-      "id": "kimi-k3-baseten",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Kimi K3 (Baseten)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 3.75
-          },
-          "output": {
-            "usd": 18.75
-          }
-        }
-      }
-    },
-    {
-      "id": "kimi-k3-fast",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Kimi K3 Fast",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 3.75
-          },
-          "output": {
-            "usd": 18.75
-          }
-        }
-      }
-    },
-    {
       "id": "kimi-k3-fast-api",
       "type": "text",
       "context_length": 1000000,
@@ -4342,30 +4006,6 @@
           },
           "output": {
             "usd": 22.5
-          }
-        }
-      }
-    },
-    {
-      "id": "kimi-k3-fireworks",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Kimi K3 (Fireworks)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 3.75
-          },
-          "output": {
-            "usd": 18.75
           }
         }
       }
@@ -4971,6 +4611,54 @@
       }
     },
     {
+      "id": "kling-v4-5-preview-image-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Kling 4.5 Preview",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "kling-v4-5-preview-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Kling 4.5 Preview",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "kling-v4-flash-image-to-video",
       "type": "video",
       "context_length": null,
@@ -5067,6 +4755,30 @@
       }
     },
     {
+      "id": "kling-v4-image-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "Kling Image 4.0",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "kling-v4-image-to-video",
       "type": "video",
       "context_length": null,
@@ -5115,6 +4827,30 @@
       }
     },
     {
+      "id": "kling-v4-text-to-image",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "Kling Image 4.0",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "kling-v4-text-to-video",
       "type": "video",
       "context_length": null,
@@ -5139,11 +4875,11 @@
       }
     },
     {
-      "id": "krea-2-turbo",
-      "type": "image",
+      "id": "kling-v4-video-to-video",
+      "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "Krea 2 Turbo",
+        "name": "Kling 4.0 Edit",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -5163,11 +4899,11 @@
       }
     },
     {
-      "id": "krea-2-turbo-test",
+      "id": "krea-2-turbo",
       "type": "image",
       "context_length": null,
       "model_spec": {
-        "name": "Krea 2 Turbo (Test)",
+        "name": "Krea 2 Turbo",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -5264,30 +5000,6 @@
       "context_length": null,
       "model_spec": {
         "name": "Krea v2 Medium",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "lipsync-2-0-video-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Lipsync 2.0 (VEED)",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -5451,102 +5163,6 @@
       }
     },
     {
-      "id": "ltx-2-5-base-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 Base (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "ltx-2-5-base-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 Base (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "ltx-2-5-bonbon-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 Bonbon",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "ltx-2-5-bonbon-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 Bonbon",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "ltx-2-5-fast-image-to-video",
       "type": "video",
       "context_length": null,
@@ -5571,107 +5187,11 @@
       }
     },
     {
-      "id": "ltx-2-5-fast-prodia-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 Fast (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "ltx-2-5-fast-prodia-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 Fast (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "ltx-2-5-fast-text-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
         "name": "LTX Video 2.5 Fast",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "ltx-2-5-hq-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 HQ (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "ltx-2-5-hq-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "LTX Video 2.5 HQ (Prodia)",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6003,30 +5523,6 @@
       }
     },
     {
-      "id": "lyria-3-5",
-      "type": "music",
-      "context_length": null,
-      "model_spec": {
-        "name": "Lyria 3.5",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "lyria-3-pro",
       "type": "music",
       "context_length": null,
@@ -6051,11 +5547,11 @@
       }
     },
     {
-      "id": "meshy-v7-image-to-3d",
+      "id": "magi-2-image-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "Meshy v7",
+        "name": "Magi-2",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6075,11 +5571,11 @@
       }
     },
     {
-      "id": "meshy-v7-multi-image-to-3d",
+      "id": "magi-2-reference-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "Meshy v7 Multi-Image",
+        "name": "Magi-2 R2V",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6099,11 +5595,11 @@
       }
     },
     {
-      "id": "minimax-h3-base-image-to-video",
+      "id": "magi-2-text-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Base (Prodia)",
+        "name": "Magi-2",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6123,11 +5619,11 @@
       }
     },
     {
-      "id": "minimax-h3-base-reference-to-video",
-      "type": "video",
+      "id": "mai-image-2-7",
+      "type": "image",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Base R2V (Prodia)",
+        "name": "MAI Image 2.7",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6147,11 +5643,59 @@
       }
     },
     {
-      "id": "minimax-h3-base-text-to-video",
-      "type": "video",
+      "id": "mai-image-2-7-edit",
+      "type": "inpaint",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Base (Prodia)",
+        "name": "MAI Image 2.7",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "mai-image-2-7-flash",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "MAI Image 2.7 Flash",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "mai-image-2-7-flash-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "MAI Image 2.7 Flash",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6175,7 +5719,7 @@
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Chili (Prodia)",
+        "name": "MiniMax H3 Chili",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6199,7 +5743,7 @@
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Chili R2V (Prodia)",
+        "name": "MiniMax H3 Chili R2V",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6223,7 +5767,7 @@
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Chili (Prodia)",
+        "name": "MiniMax H3 Chili",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6291,83 +5835,11 @@
       }
     },
     {
-      "id": "minimax-h3-fast-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Fast (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-h3-fast-reference-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Fast R2V (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-h3-fast-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Fast (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "minimax-h3-hyper-image-to-video",
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Hyper (Prodia)",
+        "name": "MiniMax H3 Hyper",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6391,7 +5863,7 @@
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Hyper R2V (Prodia)",
+        "name": "MiniMax H3 Hyper R2V",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6415,7 +5887,7 @@
       "type": "video",
       "context_length": null,
       "model_spec": {
-        "name": "MiniMax H3 Hyper (Prodia)",
+        "name": "MiniMax H3 Hyper",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -6675,78 +6147,6 @@
       }
     },
     {
-      "id": "minimax-h3-preview-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Preview (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-h3-preview-reference-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Preview R2V (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-h3-preview-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Preview (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "minimax-h3-reference-to-video",
       "type": "video",
       "context_length": null,
@@ -6795,198 +6195,6 @@
       }
     },
     {
-      "id": "minimax-h3-turbo-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Turbo (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-h3-turbo-reference-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Turbo R2V (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-h3-turbo-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax H3 Turbo (Prodia)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-hailuo-03-image-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax Hailuo 03",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-hailuo-03-reference-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax Hailuo 03 R2V",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-hailuo-03-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "MiniMax Hailuo 03",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-m25",
-      "type": "text",
-      "context_length": 198000,
-      "model_spec": {
-        "name": "MiniMax M2.5",
-        "availableContextTokens": 198000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.27
-          },
-          "output": {
-            "usd": 0.95
-          }
-        }
-      }
-    },
-    {
-      "id": "minimax-m27",
-      "type": "text",
-      "context_length": 198000,
-      "model_spec": {
-        "name": "MiniMax M2.7",
-        "availableContextTokens": 198000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.375
-          },
-          "output": {
-            "usd": 1.5
-          }
-        }
-      }
-    },
-    {
       "id": "minimax-m3-1-flash",
       "type": "text",
       "context_length": 1000000,
@@ -7002,10 +6210,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.1875
+            "usd": 0.15
           },
           "output": {
-            "usd": 0.75
+            "usd": 0.6
           }
         }
       }
@@ -7030,6 +6238,30 @@
           },
           "output": {
             "usd": 1.2
+          }
+        }
+      }
+    },
+    {
+      "id": "minimax-m4",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "MiniMax M4",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 1
+          },
+          "output": {
+            "usd": 3.875
           }
         }
       }
@@ -7107,49 +6339,49 @@
       }
     },
     {
-      "id": "mirelo-sfx-2-0-text-to-audio",
-      "type": "music",
-      "context_length": null,
+      "id": "mistral-5-flash",
+      "type": "text",
+      "context_length": 1000000,
       "model_spec": {
-        "name": "Mirelo SFX 2.0",
-        "availableContextTokens": null,
+        "name": "Mistral 5 Flash",
+        "availableContextTokens": 1000000,
         "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
         },
         "pricing": {
           "input": {
-            "usd": null
+            "usd": 0.084
           },
           "output": {
-            "usd": null
+            "usd": 0.24
           }
         }
       }
     },
     {
-      "id": "mischief-1-image-to-video",
-      "type": "video",
-      "context_length": null,
+      "id": "mistral-5-nano",
+      "type": "text",
+      "context_length": 1000000,
       "model_spec": {
-        "name": "Mischief 1",
-        "availableContextTokens": null,
+        "name": "Mistral 5 Nano",
+        "availableContextTokens": 1000000,
         "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
         },
         "pricing": {
           "input": {
-            "usd": null
+            "usd": 0.042
           },
           "output": {
-            "usd": null
+            "usd": 0.12
           }
         }
       }
@@ -7170,10 +6402,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.09375
+            "usd": 0.075
           },
           "output": {
-            "usd": 0.25
+            "usd": 0.2
           }
         }
       }
@@ -7203,11 +6435,83 @@
       }
     },
     {
+      "id": "muse-glimmer-1-5",
+      "type": "text",
+      "context_length": 1048576,
+      "model_spec": {
+        "name": "Muse Glimmer 1.5",
+        "availableContextTokens": 1048576,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 0.3
+          },
+          "output": {
+            "usd": 1.2
+          }
+        }
+      }
+    },
+    {
       "id": "muse-image",
       "type": "image",
       "context_length": null,
       "model_spec": {
         "name": "Muse Image",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-image-2",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Image 2",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-image-2-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Image 2",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -7270,6 +6574,126 @@
           },
           "output": {
             "usd": 5.3125
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-video-2-extend-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Video 2 Extend",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-video-2-image-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Video 2",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-video-2-reference-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Video 2 Reference",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-video-2-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Video 2",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "muse-video-2-video-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Muse Video 2 Edit",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
           }
         }
       }
@@ -7443,6 +6867,54 @@
       }
     },
     {
+      "id": "nano-banana-3",
+      "type": "image",
+      "context_length": null,
+      "model_spec": {
+        "name": "Nano Banana 3",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "nano-banana-3-edit",
+      "type": "inpaint",
+      "context_length": null,
+      "model_spec": {
+        "name": "Nano Banana 3",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "nano-banana-pro",
       "type": "image",
       "context_length": null,
@@ -7491,25 +6963,25 @@
       }
     },
     {
-      "id": "nano-banana-pro-gcp",
-      "type": "image",
-      "context_length": null,
+      "id": "nvidia-nemotron-3-5-lightning-30b-a3b",
+      "type": "text",
+      "context_length": 262144,
       "model_spec": {
-        "name": "Nano Banana Pro (GCP)",
-        "availableContextTokens": null,
+        "name": "NVIDIA Nemotron 3.5 Lightning 30B",
+        "availableContextTokens": 262144,
         "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
+          "supportsVision": false,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
         },
         "pricing": {
           "input": {
-            "usd": null
+            "usd": 0.075
           },
           "output": {
-            "usd": null
+            "usd": 0.3
           }
         }
       }
@@ -7539,54 +7011,6 @@
       }
     },
     {
-      "id": "nvidia-nemotron-3-nano-30b-a3b",
-      "type": "text",
-      "context_length": 128000,
-      "model_spec": {
-        "name": "NVIDIA Nemotron 3 Nano 30B",
-        "availableContextTokens": 128000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": false,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.075
-          },
-          "output": {
-            "usd": 0.3
-          }
-        }
-      }
-    },
-    {
-      "id": "nvidia-nemotron-3-super-120b-a12b",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "NVIDIA Nemotron 3 Super 120B",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.125
-          },
-          "output": {
-            "usd": 0.625
-          }
-        }
-      }
-    },
-    {
       "id": "nvidia-nemotron-3-ultra-550b-a55b",
       "type": "text",
       "context_length": 256000,
@@ -7602,10 +7026,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.625
+            "usd": 0.5
           },
           "output": {
-            "usd": 3.125
+            "usd": 2.2
           }
         }
       }
@@ -7630,6 +7054,30 @@
           },
           "output": {
             "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "obliteratus-kimi-k3-1-pro",
+      "type": "text",
+      "context_length": 1000000,
+      "model_spec": {
+        "name": "Obliteratus Kimi K3.1 Pro",
+        "availableContextTokens": 1000000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 2
+          },
+          "output": {
+            "usd": 10
           }
         }
       }
@@ -7938,10 +7386,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 4
+            "usd": 5
           },
           "output": {
-            "usd": 20
+            "usd": 30
           }
         }
       }
@@ -7962,10 +7410,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 4
+            "usd": 5
           },
           "output": {
-            "usd": 20
+            "usd": 30
           }
         }
       }
@@ -8187,6 +7635,126 @@
       }
     },
     {
+      "id": "openai-gpt-62-astra",
+      "type": "text",
+      "context_length": 1050000,
+      "model_spec": {
+        "name": "GPT-6.2 Astra",
+        "availableContextTokens": 1050000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 8
+          },
+          "output": {
+            "usd": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "openai-gpt-62-astra-pro",
+      "type": "text",
+      "context_length": 1050000,
+      "model_spec": {
+        "name": "GPT-6.2 Astra Pro",
+        "availableContextTokens": 1050000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 8
+          },
+          "output": {
+            "usd": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "openai-gpt-62-sol",
+      "type": "text",
+      "context_length": 1050000,
+      "model_spec": {
+        "name": "GPT-6.2 Sol",
+        "availableContextTokens": 1050000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 2
+          },
+          "output": {
+            "usd": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "openai-gpt-62-sol-pro",
+      "type": "text",
+      "context_length": 1050000,
+      "model_spec": {
+        "name": "GPT-6.2 Sol Pro",
+        "availableContextTokens": 1050000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 2
+          },
+          "output": {
+            "usd": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "openai-gpt-63-astra",
+      "type": "text",
+      "context_length": 1050000,
+      "model_spec": {
+        "name": "GPT-6.3 Astra",
+        "availableContextTokens": 1050000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 8
+          },
+          "output": {
+            "usd": 40
+          }
+        }
+      }
+    },
+    {
       "id": "openai-gpt-oss-120b",
       "type": "text",
       "context_length": 128000,
@@ -8254,30 +7822,6 @@
           },
           "output": {
             "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "pareto",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Pareto",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": false,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1
-          },
-          "output": {
-            "usd": 4
           }
         }
       }
@@ -8451,6 +7995,78 @@
       }
     },
     {
+      "id": "pixverse-v7-image-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "PixVerse V7",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "pixverse-v7-reference-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "PixVerse V7",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "pixverse-v7-text-to-video",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "PixVerse V7",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "qwen-3-6-plus",
       "type": "text",
       "context_length": 1000000,
@@ -8538,10 +8154,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 2.5
+            "usd": 2
           },
           "output": {
-            "usd": 7.5
+            "usd": 6
           }
         }
       }
@@ -8614,6 +8230,54 @@
           },
           "output": {
             "usd": 7.5
+          }
+        }
+      }
+    },
+    {
+      "id": "qwen-4-35b-a3b",
+      "type": "text",
+      "context_length": 500000,
+      "model_spec": {
+        "name": "Qwen 4 35B A3B",
+        "availableContextTokens": 500000,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": false,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 0.04
+          },
+          "output": {
+            "usd": 0.3
+          }
+        }
+      }
+    },
+    {
+      "id": "qwen-4-max",
+      "type": "text",
+      "context_length": 262144,
+      "model_spec": {
+        "name": "Qwen 4 Max",
+        "availableContextTokens": 262144,
+        "capabilities": {
+          "supportsVision": true,
+          "supportsReasoning": true,
+          "supportsReasoningEffort": true,
+          "supportsFunctionCalling": true,
+          "supportsWebSearch": true
+        },
+        "pricing": {
+          "input": {
+            "usd": 1.875
+          },
+          "output": {
+            "usd": 5.625
           }
         }
       }
@@ -8979,30 +8643,6 @@
       }
     },
     {
-      "id": "qwen3-235b-a22b-thinking-2507",
-      "type": "text",
-      "context_length": 128000,
-      "model_spec": {
-        "name": "Qwen 3 235B A22B Thinking 2507",
-        "availableContextTokens": 128000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.45
-          },
-          "output": {
-            "usd": 3.5
-          }
-        }
-      }
-    },
-    {
       "id": "qwen3-5-35b-a3b",
       "type": "text",
       "context_length": 256000,
@@ -9066,10 +8706,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.325
+            "usd": 0.32
           },
           "output": {
-            "usd": 3.25
+            "usd": 3.2
           }
         }
       }
@@ -9219,54 +8859,6 @@
       }
     },
     {
-      "id": "rodin-v2-5-fast-image-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hyper3D Rodin v2.5 Fast",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "rodin-v2-5-fast-text-to-3d",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Hyper3D Rodin v2.5 Fast (Text)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "runway-gen4-5",
       "type": "video",
       "context_length": null,
@@ -9334,102 +8926,6 @@
           },
           "output": {
             "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "seed-2-0-code",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Seed 2.0 Code (BytePlus)",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.625
-          },
-          "output": {
-            "usd": 3.75
-          }
-        }
-      }
-    },
-    {
-      "id": "seed-2-0-lite",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Seed 2.0 Lite (BytePlus)",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.3125
-          },
-          "output": {
-            "usd": 2.5
-          }
-        }
-      }
-    },
-    {
-      "id": "seed-2-0-mini",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Seed 2.0 Mini (BytePlus)",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.125
-          },
-          "output": {
-            "usd": 0.5
-          }
-        }
-      }
-    },
-    {
-      "id": "seed-2-0-pro",
-      "type": "text",
-      "context_length": 256000,
-      "model_spec": {
-        "name": "Seed 2.0 Pro (BytePlus)",
-        "availableContextTokens": 256000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.625
-          },
-          "output": {
-            "usd": 3.75
           }
         }
       }
@@ -9723,6 +9219,102 @@
       }
     },
     {
+      "id": "seedance-2-5-flash-edit-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.5 Flash Edit",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-5-flash-image-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.5 Flash",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-5-flash-reference-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.5 Flash R2V",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-5-flash-text-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.5 Flash",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "seedance-2-5-image-to-video-basic",
       "type": "video",
       "context_length": null,
@@ -9776,6 +9368,198 @@
       "context_length": null,
       "model_spec": {
         "name": "Seedance 2.5",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-edit-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6 Edit",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-flash-edit-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6 Flash Edit",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-flash-image-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6 Flash",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-flash-reference-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6 Flash R2V",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-flash-text-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6 Flash",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-image-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-reference-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6 R2V",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "seedance-2-6-text-to-video-basic",
+      "type": "video",
+      "context_length": null,
+      "model_spec": {
+        "name": "Seedance 2.6",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -10563,11 +10347,11 @@
       }
     },
     {
-      "id": "tts-gemini-3-1-flash",
+      "id": "tts-gemini-3-8-flash",
       "type": "tts",
       "context_length": null,
       "model_spec": {
-        "name": "Gemini 3.1 Flash TTS",
+        "name": "Gemini 3.8 Flash TTS",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -10578,7 +10362,7 @@
         },
         "pricing": {
           "input": {
-            "usd": 187.5
+            "usd": 56.25
           },
           "output": {
             "usd": null
@@ -10611,11 +10395,11 @@
       }
     },
     {
-      "id": "tts-heygen-voice",
-      "type": "tts",
+      "id": "tts-gradium-v1-studio",
+      "type": "music",
       "context_length": null,
       "model_spec": {
-        "name": "HeyGen Voice",
+        "name": "Gradium TTS",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -10626,31 +10410,7 @@
         },
         "pricing": {
           "input": {
-            "usd": 37.5
-          },
-          "output": {
             "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "tts-heygen-voice-turbo",
-      "type": "tts",
-      "context_length": null,
-      "model_spec": {
-        "name": "HeyGen Voice Turbo",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": 5
           },
           "output": {
             "usd": null
@@ -10675,6 +10435,30 @@
         "pricing": {
           "input": {
             "usd": 12.5
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "tts-inworld-1-5-max-studio",
+      "type": "music",
+      "context_length": null,
+      "model_spec": {
+        "name": "Inworld TTS-1.5 Max",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
           },
           "output": {
             "usd": null
@@ -10731,6 +10515,30 @@
       }
     },
     {
+      "id": "tts-minimax-speech-02-hd-studio",
+      "type": "music",
+      "context_length": null,
+      "model_spec": {
+        "name": "MiniMax Speech-02 HD",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
       "id": "tts-orpheus",
       "type": "tts",
       "context_length": null,
@@ -10747,6 +10555,30 @@
         "pricing": {
           "input": {
             "usd": 62.5
+          },
+          "output": {
+            "usd": null
+          }
+        }
+      }
+    },
+    {
+      "id": "tts-orpheus-studio",
+      "type": "music",
+      "context_length": null,
+      "model_spec": {
+        "name": "Orpheus TTS",
+        "availableContextTokens": null,
+        "capabilities": {
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
+        },
+        "pricing": {
+          "input": {
+            "usd": null
           },
           "output": {
             "usd": null
@@ -10827,11 +10659,11 @@
       }
     },
     {
-      "id": "upscaler",
-      "type": "upscale",
+      "id": "tts-xai-v1-studio",
+      "type": "music",
       "context_length": null,
       "model_spec": {
-        "name": "Upscaler",
+        "name": "xAI TTS v1",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -10851,49 +10683,25 @@
       }
     },
     {
-      "id": "venice-council",
-      "type": "text",
-      "context_length": 256000,
+      "id": "upscaler",
+      "type": "upscale",
+      "context_length": null,
       "model_spec": {
-        "name": "Venice Council Small",
-        "availableContextTokens": 256000,
+        "name": "Upscaler",
+        "availableContextTokens": null,
         "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": false,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": false,
-          "supportsWebSearch": true
+          "supportsVision": null,
+          "supportsReasoning": null,
+          "supportsReasoningEffort": null,
+          "supportsFunctionCalling": null,
+          "supportsWebSearch": null
         },
         "pricing": {
           "input": {
-            "usd": 0.58125
+            "usd": null
           },
           "output": {
-            "usd": 4
-          }
-        }
-      }
-    },
-    {
-      "id": "venice-council-large",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "Venice Council Large",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": false,
-          "supportsReasoningEffort": false,
-          "supportsFunctionCalling": false,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 17.900000000000002
-          },
-          "output": {
-            "usd": 89.126
+            "usd": null
           }
         }
       }
@@ -10966,246 +10774,6 @@
           },
           "output": {
             "usd": 2
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-1-fast-image-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3.1 Fast (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-1-fast-text-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3.1 Fast (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-1-image-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3.1 (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-1-lite-image-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3.1 Lite (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-1-lite-text-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3.1 Lite (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-1-text-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3.1 (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-fast-image-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3 Fast (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-fast-text-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3 Fast (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-image-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3 (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "veo-3-text-to-video-gcp",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Veo 3 (GCP)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
           }
         }
       }
@@ -11288,78 +10856,6 @@
       "context_length": null,
       "model_spec": {
         "name": "Veo 3.1 Full Quality",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "video-background-removal-fast-video-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Video Background Removal Fast (VEED)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "video-background-removal-green-screen-video-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Video Background Removal Green Screen (VEED)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "video-background-removal-video-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Video Background Removal (VEED)",
         "availableContextTokens": null,
         "capabilities": {
           "supportsVision": null,
@@ -11811,54 +11307,6 @@
       }
     },
     {
-      "id": "wan-3-0-enhanced-reference-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Wan 3.0 R2V Enhanced",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
-      "id": "wan-3-0-enhanced-text-to-video",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Wan 3.0 Enhanced",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "wan-3-0-image-to-video",
       "type": "video",
       "context_length": null,
@@ -12003,30 +11451,6 @@
       }
     },
     {
-      "id": "wan-3-0-prime-reference-to-video-alibaba",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Wan 3.0 Prime Reference (Alibaba)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "wan-3-0-prime-text-to-video",
       "type": "video",
       "context_length": null,
@@ -12147,30 +11571,6 @@
       }
     },
     {
-      "id": "wan-3-0-reference-to-video-alibaba",
-      "type": "video",
-      "context_length": null,
-      "model_spec": {
-        "name": "Wan 3.0 Reference (Alibaba)",
-        "availableContextTokens": null,
-        "capabilities": {
-          "supportsVision": null,
-          "supportsReasoning": null,
-          "supportsReasoningEffort": null,
-          "supportsFunctionCalling": null,
-          "supportsWebSearch": null
-        },
-        "pricing": {
-          "input": {
-            "usd": null
-          },
-          "output": {
-            "usd": null
-          }
-        }
-      }
-    },
-    {
       "id": "wan-3-0-text-to-video",
       "type": "video",
       "context_length": null,
@@ -12195,30 +11595,6 @@
       }
     },
     {
-      "id": "xiaomi-mimo-v2-5",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "MiMo-V2.5",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": true,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 0.4
-          },
-          "output": {
-            "usd": 2
-          }
-        }
-      }
-    },
-    {
       "id": "xiaomi-mimo-v2-6-flash",
       "type": "text",
       "context_length": 1000000,
@@ -12234,10 +11610,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.175
+            "usd": 0.14
           },
           "output": {
-            "usd": 0.35
+            "usd": 0.28
           }
         }
       }
@@ -12253,30 +11629,6 @@
           "supportsVision": false,
           "supportsReasoning": true,
           "supportsReasoningEffort": false,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.75
-          },
-          "output": {
-            "usd": 5.5
-          }
-        }
-      }
-    },
-    {
-      "id": "z-ai-glm-5-3-baseten",
-      "type": "text",
-      "context_length": 1000000,
-      "model_spec": {
-        "name": "GLM 5.3 (Baseten)",
-        "availableContextTokens": 1000000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
           "supportsFunctionCalling": true,
           "supportsWebSearch": true
         },
@@ -12310,30 +11662,6 @@
           },
           "output": {
             "usd": 0.5
-          }
-        }
-      }
-    },
-    {
-      "id": "z-ai-glm-5-turbo",
-      "type": "text",
-      "context_length": 200000,
-      "model_spec": {
-        "name": "GLM 5 Turbo",
-        "availableContextTokens": 200000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.2
-          },
-          "output": {
-            "usd": 4
           }
         }
       }
@@ -12426,58 +11754,10 @@
         },
         "pricing": {
           "input": {
-            "usd": 0.55
+            "usd": 0.4
           },
           "output": {
-            "usd": 2.65
-          }
-        }
-      }
-    },
-    {
-      "id": "zai-org-glm-5",
-      "type": "text",
-      "context_length": 198000,
-      "model_spec": {
-        "name": "GLM 5",
-        "availableContextTokens": 198000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1
-          },
-          "output": {
-            "usd": 3.2
-          }
-        }
-      }
-    },
-    {
-      "id": "zai-org-glm-5-1",
-      "type": "text",
-      "context_length": 200000,
-      "model_spec": {
-        "name": "GLM 5.1",
-        "availableContextTokens": 200000,
-        "capabilities": {
-          "supportsVision": false,
-          "supportsReasoning": true,
-          "supportsReasoningEffort": true,
-          "supportsFunctionCalling": true,
-          "supportsWebSearch": true
-        },
-        "pricing": {
-          "input": {
-            "usd": 1.54
-          },
-          "output": {
-            "usd": 4.84
+            "usd": 1.75
           }
         }
       }

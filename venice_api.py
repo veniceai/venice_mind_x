@@ -1,7 +1,7 @@
 """
 Venice AI API integration — analysis + tweet crafting.
-Clef routes each mention to a lane (router.py): DeepSeek V4.1 Flash 1017
-Uncensored for contested and taboo questions, Kimi K3 for complex ones. The analysis model
+Clef routes each mention to a lane (router.py): DeepSeek V4.1 Flash 1214
+Uncensored for contested and taboo questions, Obliteratus Kimi K3.1 Pro for complex ones. The analysis model
 can call X tools (x_tools.py) through Venice function calling.
 Includes anti-scam URL screening, output scanning, and censorship detection.
 """
@@ -352,8 +352,8 @@ def analyse(
     image. `toolbox` (x_tools.XToolbox) lets the model call X tools.
 
     Model cascade (router.route picks the lane):
-      complex lane:  Kimi K3 → then the unbiased lane
-      unbiased lane: DeepSeek 1017 Uncensored → DeepSeek V4.1 Flash Uncensored
+      complex lane:  Obliteratus Kimi K3.1 Pro → then the unbiased lane
+      unbiased lane: DeepSeek 1214 Uncensored → DeepSeek V4.1 Flash Uncensored
                      → Venice Uncensored 1.2
     An error or a refusal moves to the next model.
 

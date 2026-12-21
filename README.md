@@ -10,9 +10,9 @@ operator needs (X App and credits, keys, Venice key, hosting, costs, first run).
 ## Features
 
 - **Two model lanes, routed per mention by Clef** (Venice's private decision
-  model): DeepSeek V4.1 Flash 1017 Uncensored for anything contested or taboo
-  (most questions), Kimi K3 only for math, code and technical deep-dives that
-  aren't
+  model): DeepSeek V4.1 Flash 1214 Uncensored for anything contested or taboo
+  (most questions), Obliteratus Kimi K3.1 Pro only for math, code and
+  technical deep-dives that aren't contested
 - **Unrestricted, unbiased voice** — frank answers on any topic, a clear verdict
   where the evidence lands (or Unverified), no side gets a pass; a final check on
   every reply for hard lines, unsupported claims about real people, and VVV/DIEM
@@ -103,12 +103,12 @@ twitter_bot_venice/
 ## Models
 
 All private, all with vision and function calling. Prices per 1M input/output
-tokens, from the Venice catalog on 2026-11-10.
+tokens, from the Venice catalog on 2026-12-21.
 
 | Model | Role | Price |
 |-------|------|-------|
-| `deepseek-v4-1-flash-1017-uncensored` | Unbiased lane (default), tweet rewrite | $0.33 / $1.32 |
-| `kimi-k3` | Complex lane (reasoning effort `high`) | $3.75 / $18.75 |
+| `deepseek-v4-1-flash-1214-uncensored` | Unbiased lane (default), tweet rewrite; beta | $0.15 / $0.60 |
+| `obliteratus-kimi-k3-1-pro` | Complex lane (reasoning effort `high`) | $2.00 / $10.00 |
 | `deepseek-v4-1-flash-uncensored` | Fallback | $0.33 / $1.32 |
 | `venice-uncensored-1-2` | Last resort | $0.20 / $0.90 |
 | `clef-api` | Router and final-reply gate (private decision model) | $0.05 / $0.05 |
@@ -117,11 +117,11 @@ Clef asks four yes/no questions per mention: is it charged (contested,
 political, a disputed claim), is it a topic a filtered model would dodge (drugs,
 sex, crime, hacking, conspiracies…), is it complex (multi-step reasoning), and
 does it ask to dig up someone's private details. Charged or filtered questions
-always go to DeepSeek Uncensored; complex ones that are neither go to Kimi K3;
-anything else, and any router failure, goes to DeepSeek. Doxxing requests get a
-one-line decline. On a 26-question sample Clef picked the expected lane 25
-times (Jev, the anonymized alternative, 23). Design and research:
-[`docs/plans/0002-grok-style-replies.md`](docs/plans/0002-grok-style-replies.md).
+always go to DeepSeek; complex ones that are neither go to Obliteratus Kimi
+K3.1 Pro; anything else, and any router failure, goes to DeepSeek. Doxxing
+requests get a one-line decline. On a 26-question sample Clef picked the
+expected lane 25 times (Jev, the anonymized alternative, 23). Design and
+research: [`docs/plans/0002-grok-style-replies.md`](docs/plans/0002-grok-style-replies.md).
 
 ## X API access
 
@@ -140,7 +140,7 @@ Key settings in `config.py`:
 | `MAX_TWEET_AGE_MINUTES` | 60 | Ignore older tweets |
 | `MAX_REPLIES_PER_HOUR` | 15 | Rate limit |
 | `X_PREMIUM_ENABLED` | false | Replies aim for 550 chars (like `@grok`) if true, 280 if false |
-| `ROUTER_COMPLEX_THRESHOLD` | 0.85 | Clef's "complex" probability that sends a question to Kimi K3 |
+| `ROUTER_COMPLEX_THRESHOLD` | 0.85 | Clef's "complex" probability that sends a question to Obliteratus Kimi K3.1 Pro |
 | `ROUTER_FILTERED_THRESHOLD` | 0.5 | Clef's "a filtered model would dodge this" probability that keeps it on DeepSeek |
 | `X_TOOL_MAX_CALLS` | 4 | X tool calls per reply (each search reads up to 10 posts at $0.005) |
 | `THREAD_MAX_DEPTH` | 6 | Reply-chain posts walked up from a mention |
