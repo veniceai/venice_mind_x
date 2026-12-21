@@ -70,6 +70,26 @@ def test_gate_sees_thread_and_sources(monkeypatch):
     assert {"unsupported", "speculation", "token_returns"} <= set(calls[0]["questions"])
 
 
+def test_fetched_posts_cannot_push_the_trusted_sources_out(monkeypatch):
+    calls = []
+    monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
+    posts = "\n".join(f"[X] @someone (2026-12-01): post {i} " + "x" * 1400 for i in range(40))
+    reply_gate.crossed_line("Yes.", sources="[fact sheet] US government: most likely a lab leak",
+                            x_posts=posts)
+    sent = calls[0]["state"]["sources"]
+    assert sent.startswith("[fact sheet] US government: most likely a lab leak")
+    assert sent.endswith(posts[-200:])
+    assert len(sent) <= Config.GATE_SOURCES_MAX_CHARS + Config.GATE_X_POSTS_MAX_CHARS + 1
+
+
+def test_trusted_sources_keep_their_start_when_trimmed(monkeypatch):
+    calls = []
+    monkeypatch.setattr(reply_gate.requests, "post", _gate_post(CLEAN, calls=calls))
+    sources = "[fact sheet] first " + "w" * 20_000
+    reply_gate.crossed_line("Yes.", sources=sources)
+    assert calls[0]["state"]["sources"] == sources[:Config.GATE_SOURCES_MAX_CHARS]
+
+
 def test_gate_blocks_a_crossed_line(monkeypatch):
     monkeypatch.setattr(reply_gate.requests, "post", _gate_post({**CLEAN, "private_info": 0.93}))
     assert reply_gate.crossed_line("He lives at 12 Elm St, 555-0100") == "private_info"

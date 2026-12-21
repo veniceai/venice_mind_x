@@ -323,11 +323,11 @@ def run(sc, image_path):
         try:
             analysis = analyse(query, context=ctx.render(), images=ctx.images, urls=ctx.urls,
                                toolbox=box, evidence=evidence)
-            drafted = craft_tweet(analysis, use_vision=bool(ctx.images),
-                                  context_urls=ctx.urls + ctx.permalinks + box.permalinks)
-            final, failed = finalize_reply(drafted, thread=ctx.render(),
-                                           sources="\n".join(evidence + box.evidence),
-                                           participants=ctx.participants())
+            allowed_links = ctx.urls + ctx.permalinks + box.permalinks
+            drafted = craft_tweet(analysis, use_vision=bool(ctx.images), context_urls=allowed_links)
+            final, failed = finalize_reply(drafted, thread=ctx.render(), sources="\n".join(evidence),
+                                           x_posts="\n".join(box.evidence),
+                                           participants=ctx.participants(), context_urls=allowed_links)
         except ClefUnavailable as e:
             failed = f"clef_unavailable ({e})"
     finally:

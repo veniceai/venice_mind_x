@@ -34,9 +34,9 @@ JSON file. It is deployed as a plain `python main.py` process.
 | `bot.py` | Core loop: poll mentions → filter → gather thread context → generate → reply. Rate limiting, anti-spam, backoff, `DRY_RUN`, the `PAUSED` file check on every loop, and one reply-log record per handled mention. |
 | `reply_log.py` | `log_reply()`: appends a JSON line to `logs/replies.jsonl` (route, models, cost, gate result, reply, posted). Never raises. The trace it logs comes from `venice_api.get_trace()`. |
 | `config.py` | **Single source of truth** for settings, model IDs, and the two system prompts (`ANALYST_PROMPT`, `CRAFTER_PROMPT`). |
-| `router.py` | One Clef call (`POST /decisions`, four yes/no questions) per mention → unbiased lane (DeepSeek) or complex lane (Obliteratus Kimi K3.1 Pro), or a decline for doxxing requests. `choose_lane` is pure. Raises `ClefUnavailable` when Clef can't answer; the bot then holds the mention for the next poll (up to `CLEF_MAX_ATTEMPTS`). |
-| `reply_gate.py` | Clef check of the final reply, with the thread and evidence (web citations, fetched posts): the four hard lines, unsupported claims about real people or recent events, speculation or insinuation about anyone's health, private life or alleged wrongdoing (public figures included), VVV/DIEM returns. Raises `ClefUnavailable` (logged at ERROR) when Clef can't answer, so nothing posts unchecked. |
-| `finalize.py` | `finalize_reply()`: `fit_x_rules`, the `mentions_token_returns` regex backstop, the gate; one rewrite for an unsupported claim or a token-return figure, otherwise not posted. |
+| `router.py` | One Clef call (`POST /decisions`, four yes/no questions over the thread and the text `venice_api.read_images()` found in its images) per mention → unbiased lane (DeepSeek) or complex lane (Obliteratus Kimi K3.1 Pro), or a decline for doxxing requests. `choose_lane` is pure. Raises `ClefUnavailable` when Clef can't answer; the bot then holds the mention for the next poll (up to `CLEF_MAX_ATTEMPTS`). |
+| `reply_gate.py` | Clef check of the final reply, with the thread and evidence (fact sheet and web citations, then fetched posts, each on its own budget so posts can't push the trusted sources out): the four hard lines, unsupported claims about real people or recent events, speculation or insinuation about anyone's health, private life or alleged wrongdoing (public figures included), VVV/DIEM returns. Raises `ClefUnavailable` (logged at ERROR) when Clef can't answer, so nothing posts unchecked. |
+| `finalize.py` | `finalize_reply()`: `fit_x_rules`, the `mentions_token_returns` regex backstop, the gate; one rewrite for an unsupported claim, speculation or a token-return figure, otherwise not posted. The rewrite gets `scan_output` and the refusal check before the gate, like the draft did. |
 | `venice_api.py` | Venice chat-completion calls. The two-pass `analyse()` + `craft_tweet()` pipeline, the function-calling tool loop, and the per-lane model cascade. |
 | `x_context.py` | Builds the thread a mention gets: reply chain with authors, `note_tweet` full text, quotes, x.com links via the API, images + video thumbnails. |
 | `x_tools.py` | `XToolbox`: the model's X tools (`x_thread_fetch`, `x_keyword_search`, `x_user_lookup`, `view_image`). Never raises; screens fetched posts for injection. |
@@ -147,7 +147,9 @@ builder and the tool loop without needing credentials.
   can 403; the toolbox then reports the tool as unavailable for the rest of
   that reply. Every X read (thread walk hops, tool results) costs on
   pay-per-use plans.
-- **Several Venice calls per reply.** The Clef route, then `analyse()` (one call
+- **Several Venice calls per reply.** A read of the thread's images when it has
+  any (`read_images()`, so the doxxing decline can see text in them; if it
+  fails, that reply gets no X tools), the Clef route, then `analyse()` (one call
   per tool round, up to `X_TOOL_MAX_ROUNDS + 1`), then `craft_tweet()` on the
   rewrite path, then the Clef gate. Web search ($0.01) can bill on every
   analysis call. `analyse()` usually emits a `[FINAL_REPLY]` block that

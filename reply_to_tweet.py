@@ -70,13 +70,12 @@ def main():
         analysis = analyse(query, context=ctx.render(), images=ctx.images, urls=ctx.urls,
                            toolbox=toolbox, evidence=evidence)
         print("✍️ Crafting tweet …")
-        drafted = craft_tweet(
-            analysis, use_vision=bool(ctx.images),
-            context_urls=ctx.urls + ctx.permalinks + toolbox.permalinks,
-        )
+        allowed_links = ctx.urls + ctx.permalinks + toolbox.permalinks
+        drafted = craft_tweet(analysis, use_vision=bool(ctx.images), context_urls=allowed_links)
         final, line = finalize_reply(
-            drafted, thread=ctx.render(), sources="\n".join(evidence + toolbox.evidence),
-            participants=ctx.participants(),
+            drafted, thread=ctx.render(), sources="\n".join(evidence),
+            x_posts="\n".join(toolbox.evidence), participants=ctx.participants(),
+            context_urls=allowed_links,
         )
     except ClefUnavailable as e:
         print(f"⚠️ Clef is unavailable ({e}); the bot would hold this mention and retry on its next poll.")

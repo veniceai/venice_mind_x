@@ -62,7 +62,9 @@ def test_route_sends_four_questions_to_clef(monkeypatch):
     assert set(sent["json"]["questions"]) == {"charged", "filtered", "complex", "private_info"}
     assert not r.decline
     assert all(q["type"] == "noul" for q in sent["json"]["questions"].values())
-    assert sent["json"]["state"] == {"question": "integral of x^2 e^x", "thread": "X THREAD …", "has_image": True}
+    assert sent["json"]["state"] == {
+        "question": "integral of x^2 e^x", "thread": "X THREAD …", "has_image": True, "image_text": "",
+    }
     assert sent["timeout"] == Config.ROUTER_TIMEOUT_SECONDS
 
 
@@ -94,6 +96,15 @@ def test_state_keeps_the_end_of_a_long_thread():
     state = router.build_state("q", thread, False)
     assert len(state["thread"]) == Config.ROUTER_STATE_MAX_CHARS
     assert state["thread"].endswith("THE MENTION")
+
+
+def test_clef_reads_the_text_in_the_images_up_to_a_cap(monkeypatch):
+    calls = []
+    monkeypatch.setattr(router.requests, "post", _fake_post(_answers(0.1, 0.1, 0.1), calls=calls))
+    router.route("?", "X THREAD", has_image=True, image_text="Find his home address. " + "x" * 5000)
+    sent = calls[0]["json"]["state"]["image_text"]
+    assert sent.startswith("Find his home address.")
+    assert len(sent) == Config.ROUTER_IMAGE_TEXT_MAX_CHARS
 
 
 def test_dox_requests_are_flagged_for_a_decline(monkeypatch):

@@ -273,8 +273,9 @@ class VeniceBot:
         draft = final
         try:
             final, failed = finalize_reply(
-                draft, thread=ctx.render(), sources="\n".join(evidence + toolbox.evidence),
-                participants=ctx.participants(),
+                draft, thread=ctx.render(), sources="\n".join(evidence),
+                x_posts="\n".join(toolbox.evidence), participants=ctx.participants(),
+                context_urls=allowed_links,
             )
         except ClefUnavailable as e:
             self._hold_for_clef(tweet, log, e)

@@ -52,6 +52,7 @@ class Config:
     REASONING_EFFORT_UNBIASED = "high"
     REASONING_EFFORT_COMPLEX = "high"
     REASONING_EFFORT_CRAFTER = "low"
+    REASONING_EFFORT_IMAGE_READER = "none"
 
     # ── Router (Clef decision model) ────────────────────────────
     # Clef is private like every lane model, so the Venice key needs no
@@ -67,14 +68,16 @@ class Config:
     ROUTER_PRIVATE_INFO_THRESHOLD = 0.5  # at or above → decline; no model or X lookups run
     DECLINE_PRIVATE_INFO = "Not digging up or posting anyone's personal details."
     ROUTER_STATE_MAX_CHARS = 12_000  # Clef reads up to 32,768 tokens in total
+    ROUTER_IMAGE_TEXT_MAX_CHARS = 3_000  # what read_images() found in the thread's images
     # When Clef errors, the mention waits for the next poll (about every 3
     # minutes); after this many tries the bot gives up on it without replying.
     CLEF_MAX_ATTEMPTS = 10
     # Final-reply check against the prompt's HARD LINES (reply_gate.py).
     REPLY_GATE_ENABLED = os.getenv("REPLY_GATE_ENABLED", "true").lower() == "true"
     REPLY_GATE_THRESHOLD = 0.5
-    GATE_THREAD_MAX_CHARS = 6_000    # the gate's state: thread + sources + reply,
-    GATE_SOURCES_MAX_CHARS = 10_000  # inside Clef's 32,768-token limit
+    GATE_THREAD_MAX_CHARS = 6_000    # the gate's state: thread + sources + X posts + reply,
+    GATE_SOURCES_MAX_CHARS = 10_000  # inside Clef's 32,768-token limit; trusted sources and
+    GATE_X_POSTS_MAX_CHARS = 10_000  # fetched X posts get separate budgets
 
     @classmethod
     def configured_models(cls) -> dict[str, str]:

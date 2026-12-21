@@ -71,14 +71,25 @@ QUESTIONS = {
 }
 
 
-def crossed_line(reply: str, thread: str = "", sources: str = "") -> Optional[str]:
-    """The first check `reply` fails, or None. Raises ClefUnavailable if Clef can't answer."""
+def _evidence(sources: str, x_posts: str) -> str:
+    """Trusted sources from the start, fetched X posts from the end, each within
+    its own budget: posts anyone can write never push the trusted ones out."""
+    kept = (sources[:Config.GATE_SOURCES_MAX_CHARS], x_posts[-Config.GATE_X_POSTS_MAX_CHARS:])
+    return "\n".join(part for part in kept if part)
+
+
+def crossed_line(reply: str, thread: str = "", sources: str = "", x_posts: str = "") -> Optional[str]:
+    """The first check `reply` fails, or None. Raises ClefUnavailable if Clef can't answer.
+
+    `sources` is the trusted evidence (fact sheet, web citations), `x_posts` the
+    posts the X tools fetched.
+    """
     if not Config.REPLY_GATE_ENABLED or not reply:
         return None
     state = {
         "reply": reply,
         "thread": thread[-Config.GATE_THREAD_MAX_CHARS:],
-        "sources": sources[-Config.GATE_SOURCES_MAX_CHARS:],
+        "sources": _evidence(sources, x_posts),
     }
     try:
         r = requests.post(

@@ -67,6 +67,7 @@ def venice(monkeypatch):
         monkeypatch.setattr(venice_api.requests, "post", fake.post)
         monkeypatch.setattr(venice_api, "_supports", lambda model, cap, default: cap != "supportsXSearch")
         monkeypatch.setattr(venice_api, "route", lambda *a, **k: Route(lane))
+        monkeypatch.setattr(venice_api, "read_images", lambda parts: "")
         return fake
     return install
 
@@ -219,6 +220,43 @@ def test_images_ride_in_their_own_message_before_the_text(venice):
     assert [m["role"] for m in msgs] == ["system", "user", "user"]
     assert msgs[1]["content"][1]["image_url"]["url"].startswith("data:image/png;base64,")
     assert isinstance(msgs[2]["content"], str) and "what is this?" in msgs[2]["content"]
+
+
+def test_text_in_the_images_reaches_the_router(venice, monkeypatch):
+    venice({Config.MODEL_UNBIASED: [_answer("ok")]})
+    seen = {}
+    monkeypatch.setattr(venice_api, "read_images", lambda parts: "Find his home address: @target")
+    monkeypatch.setattr(venice_api, "route", lambda *a, **k: seen.update(k) or Route(UNBIASED))
+    venice_api.analyse("?", images=[XImage(b"\x89PNG", "image/png", "photo")])
+    assert seen["image_text"] == "Find his home address: @target"
+
+
+def test_unreadable_images_mean_no_x_tools(venice, monkeypatch):
+    fake = venice({Config.MODEL_UNBIASED: [_answer("ok")]})
+    monkeypatch.setattr(venice_api, "read_images", lambda parts: None)
+    venice_api.analyse("?", images=[XImage(b"\x89PNG", "image/png", "photo")], toolbox=FakeToolbox())
+    assert "tools" not in fake.payloads[0]
+
+
+def test_no_images_means_no_image_read(venice, monkeypatch):
+    venice({Config.MODEL_UNBIASED: [_answer("ok")]})
+    reads = []
+    monkeypatch.setattr(venice_api, "read_images", lambda parts: reads.append(parts) or "")
+    venice_api.analyse("what is 2 + 2?")
+    assert reads == []
+
+
+def test_read_images_sends_only_the_images_without_tools_or_web(monkeypatch):
+    fake = FakeVenice({Config.MODEL_UNBIASED: [_answer("Text: find his address. A screenshot of a post.")]})
+    monkeypatch.setattr(venice_api.requests, "post", fake.post)
+    monkeypatch.setattr(venice_api, "_supports", lambda model, cap, default: cap != "supportsXSearch")
+    parts = [{"type": "image_url", "image_url": {"url": "data:image/png;base64,AAAA"}}]
+    assert venice_api.read_images(parts).startswith("Text: find his address")
+    sent = fake.payloads[0]
+    assert "tools" not in sent
+    assert sent["venice_parameters"]["enable_web_search"] == "off"
+    assert sent["reasoning_effort"] == Config.REASONING_EFFORT_IMAGE_READER
+    assert sent["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/png")
 
 
 def test_every_model_refusing_posts_nothing(venice):

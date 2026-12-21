@@ -94,21 +94,26 @@ def choose_lane(charged: Optional[float], filtered: Optional[float], complex_: O
     return UNBIASED
 
 
-def build_state(query: str, context: Optional[str], has_image: bool) -> dict:
+def build_state(query: str, context: Optional[str], has_image: bool, image_text: str = "") -> dict:
     thread = context or ""
     if len(thread) > Config.ROUTER_STATE_MAX_CHARS:
         # Keep the end: the posts nearest the mention matter most.
         thread = thread[-Config.ROUTER_STATE_MAX_CHARS:]
-    return {"question": query, "thread": thread, "has_image": has_image}
+    return {
+        "question": query, "thread": thread, "has_image": has_image,
+        "image_text": image_text[:Config.ROUTER_IMAGE_TEXT_MAX_CHARS],
+    }
 
 
-def route(query: str, context: Optional[str] = None, has_image: bool = False) -> Route:
+def route(query: str, context: Optional[str] = None, has_image: bool = False, image_text: str = "") -> Route:
+    """`image_text` is what venice_api.read_images() found in the thread's images.
+    Clef can't see images, so without it a request written in one skips the decline."""
     if not Config.ROUTER_ENABLED:
         return Route(UNBIASED, reason="router disabled")
 
     payload = {
         "model": Config.MODEL_ROUTER,
-        "state": build_state(query, context, has_image),
+        "state": build_state(query, context, has_image, image_text),
         "questions": QUESTIONS,
     }
     try:

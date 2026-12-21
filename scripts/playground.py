@@ -169,11 +169,12 @@ def run_reply(body):
         if analysis == Config.ERROR_MESSAGE:
             out["failed"] = "no model gave a usable answer (errors or refusals)"
         else:
-            out["drafted"] = craft_tweet(analysis, use_vision=bool(ctx.images),
-                                         context_urls=ctx.urls + ctx.permalinks + box.permalinks)
+            allowed_links = ctx.urls + ctx.permalinks + box.permalinks
+            out["drafted"] = craft_tweet(analysis, use_vision=bool(ctx.images), context_urls=allowed_links)
             out["reply"], out["failed"] = finalize_reply(
-                out["drafted"], thread=ctx.render(), sources="\n".join(evidence + box.evidence),
-                participants=ctx.participants())
+                out["drafted"], thread=ctx.render(), sources="\n".join(evidence),
+                x_posts="\n".join(box.evidence), participants=ctx.participants(),
+                context_urls=allowed_links)
     except ClefUnavailable as e:
         out["failed"] = f"Clef unavailable ({e}); the live bot would hold this mention and retry"
     trace = get_trace()

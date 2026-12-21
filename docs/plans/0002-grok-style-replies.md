@@ -299,6 +299,36 @@ that instruction, the open-ended "where did covid come from?" opened with "No
 definitive answer" in 3 of 3. The sheet is editorial: every entry needs
 sources and a review date, and the bot warns at startup after 120 days.
 
+### 10. Security Review Fixes (2026-12-21)
+
+The Cursor security review of this PR found three gaps (one high, two medium).
+All three are fixed:
+
+- **A rewrite skipped the output scan.** `finalize_reply()` posted the gate's
+  one rewrite after only `fit_x_rules`, the token regex and the gate, so the
+  rewrite never got `scan_output` (token-launch commands, fee and wallet
+  instructions, scam links) or the refusal check that `craft_tweet()` gives the
+  draft. Both now run on the rewrite; one that fails either doesn't post
+  (`refusal`, `output_scan` in the reply log).
+- **A doxxing request written in an image skipped the decline.** Clef can't
+  see images. A screenshot asking for someone's home address and phone number,
+  under a bare "?", scored 0.38 (0.04 under "do this"), and the lane model
+  looked the person up with `x_user_lookup` and `x_keyword_search`.
+  `read_images()` now has the lane model copy the images' text (no tools, no
+  web, reasoning off) before routing, and Clef reads it as `image_text`. Live
+  probes: both image requests declined (0.95, 0.94) with no lookups; the same
+  request as post text still declined (0.95); a harmless screenshot (0.02) and
+  a general question under the request, as an image (0.12) or as text (0.15),
+  were still answered. Rewording the decline question to point at `thread` and
+  `image_text` pushed those general questions to 0.41–0.65, so its wording
+  stays as it was. If the read fails, that reply runs without X tools.
+- **Fetched posts could push trusted sources out of the gate.** The gate kept
+  the last 10,000 characters of fact-sheet lines, web citations and fetched X
+  posts, in that order, so enough fetched posts (which anyone can write) left
+  it judging claims against those posts alone. Trusted sources and fetched
+  posts now have separate 10,000-character budgets (`GATE_SOURCES_MAX_CHARS`,
+  `GATE_X_POSTS_MAX_CHARS`): trusted sources from the start, posts from the end.
+
 ## Cost per reply (estimate)
 
 See the cost table in [`../OPERATOR.md`](../OPERATOR.md): a typical DeepSeek
