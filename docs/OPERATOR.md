@@ -58,14 +58,17 @@ is told those tools are unavailable.
 
 ## 2. Venice
 
-- [ ] **`VENICE_API_KEY`**: an `INFERENCE` key on an account with credits (USD
-  or DIEM), ideally with a consumption limit set on the key.
+- [ ] **`VENICE_API_KEY`**: a Venice staff key (`INFERENCE`) on an account with
+  credits (USD or DIEM), ideally with a consumption limit set on the key. The
+  main model, `deepseek-v4-1-flash-1214-uncensored`, is a beta the public
+  catalog doesn't list, and a staff key can call it. With a key that can't,
+  startup logs CRITICAL and replies fall back to the other models.
 - [ ] The key can call these models (all private, so a key limited to private
   models works):
 
   | Model | Role |
   |---|---|
-  | `deepseek-v4-1-flash-1214-uncensored` | Unbiased lane (default), tweet rewrite. Beta and not in the public catalog: check the key can call it |
+  | `deepseek-v4-1-flash-1214-uncensored` | Unbiased lane (default), tweet rewrite. Beta, not in the public catalog: needs the staff key |
   | `obliteratus-kimi-k3-1-pro` | Complex lane |
   | `deepseek-v4-1-flash-uncensored` | Fallback |
   | `venice-uncensored-1-2` | Last resort |
