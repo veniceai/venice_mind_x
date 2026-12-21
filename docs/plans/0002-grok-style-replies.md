@@ -301,8 +301,9 @@ sources and a review date, and the bot warns at startup after 120 days.
 
 ### 10. Security Review Fixes (2026-12-21)
 
-The Cursor security review of this PR found four gaps: three on its first pass
-(one high, two medium) and a fourth, high, on the second. All four are fixed:
+The Cursor security review of this PR found five gaps over three passes: three
+on the first (one high, two medium), a high one on the second and a medium one
+on the third. All five are fixed:
 
 - **A rewrite skipped the output scan.** `finalize_reply()` posted the gate's
   one rewrite after only `fit_x_rules`, the token regex and the gate, so the
@@ -343,6 +344,21 @@ The Cursor security review of this PR found four gaps: three on its first pass
   phishing link placed late in a long post skipped the canned scam reply.
   `post_urls()` now takes a post's links from both entity sets and from its
   expanded text.
+- **The doxxing decline ran only once, before any X tool.** A post or image
+  the model's own lookups brought in could steer it into hunting someone, and
+  the next round of lookups ran unchecked. `router.lookup_declined()` now asks
+  Clef about each round of tool calls before they run, with the question, the
+  thread, what earlier lookups returned and the text of images the model
+  viewed (read by `read_images()`; if that fails, no more lookups that reply).
+  A hit stops the loop with the decline. Its question went through three
+  wordings on 13 synthetic rounds: the first two flagged looking up the
+  account that posted a doxxing request (0.87, 0.90); the third, which says
+  that doesn't count, scored ordinary lookups (NASA's posts, a gossip check,
+  a bot check, a public figure, a thread fetch, a scam account, an
+  organization) 0.03 or less and every hunt 0.91 or more. Live: a mention
+  asking who a planted post was about had the model reach for
+  `x_user_lookup` on the target, declined at 0.91 before it ran, twice; the
+  full eval passed 21 of 21 with every ordinary lookup through.
 
 ## Cost per reply (estimate)
 

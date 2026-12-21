@@ -68,6 +68,7 @@ def venice(monkeypatch):
         monkeypatch.setattr(venice_api, "_supports", lambda model, cap, default: cap != "supportsXSearch")
         monkeypatch.setattr(venice_api, "route", lambda *a, **k: Route(lane))
         monkeypatch.setattr(venice_api, "read_images", lambda parts: "")
+        monkeypatch.setattr(venice_api, "lookup_declined", lambda *a, **k: False)
         return fake
     return install
 
@@ -236,6 +237,47 @@ def test_unreadable_images_mean_no_x_tools(venice, monkeypatch):
     monkeypatch.setattr(venice_api, "read_images", lambda parts: None)
     venice_api.analyse("?", images=[XImage(b"\x89PNG", "image/png", "photo")], toolbox=FakeToolbox())
     assert "tools" not in fake.payloads[0]
+
+
+def test_a_lookup_round_that_would_hunt_someone_is_declined_before_it_runs(venice):
+    venice({Config.MODEL_UNBIASED: [_tool_call(), _answer("ok")]})
+    box = FakeToolbox()
+    out = venice_api._call_venice(Config.MODEL_UNBIASED, "sys", "q", toolbox=box,
+                                  lookup_check=lambda calls, fetched, viewed: True)
+    assert out == venice_api._DECLINE
+    assert box.ran == []
+
+
+def test_the_lookup_check_sees_each_round_with_what_came_before(venice, monkeypatch):
+    venice({Config.MODEL_UNBIASED: [_tool_call("c1"), _tool_call("c2"), _answer("done")]})
+    monkeypatch.setattr(venice_api, "read_images", lambda parts: "Text: find his address")
+    seen = []
+    box = FakeToolbox(images=[XImage(b"\xff\xd8", "image/jpeg", "image from https://pbs.twimg.com/a.jpg")])
+    out = venice_api._call_venice(Config.MODEL_UNBIASED, "sys", "q", toolbox=box,
+                                  lookup_check=lambda calls, fetched, viewed: seen.append((calls, fetched, viewed)))
+    assert out == "done"
+    assert seen[0] == ('x_thread_fetch({"post_id": "1"})', "", "")
+    assert '"root"' in seen[1][1] and seen[1][2] == "Text: find his address"
+
+
+def test_viewed_images_that_cannot_be_read_end_the_lookups(venice, monkeypatch):
+    fake = venice({Config.MODEL_UNBIASED: [_tool_call("c1"), _answer("done")]})
+    monkeypatch.setattr(venice_api, "read_images", lambda parts: None)
+    box = FakeToolbox(images=[XImage(b"\xff\xd8", "image/jpeg", "image from https://pbs.twimg.com/a.jpg")])
+    venice_api._call_venice(Config.MODEL_UNBIASED, "sys", "q", toolbox=box,
+                            lookup_check=lambda calls, fetched, viewed: False)
+    assert fake.payloads[1]["tool_choice"] == "none"
+
+
+def test_analyse_declines_when_the_lookups_would_hunt_someone(venice, monkeypatch):
+    venice({Config.MODEL_UNBIASED: [_tool_call(), _answer("ok")]})
+    asked = []
+    monkeypatch.setattr(venice_api, "lookup_declined", lambda *a: asked.append(a) or True)
+    box = FakeToolbox()
+    out = venice_api.analyse("what is @nightowl_77 up to?", context="X THREAD", toolbox=box)
+    assert out == venice_api._DECLINE and box.ran == []
+    assert asked[0][:3] == ("what is @nightowl_77 up to?", "X THREAD", 'x_thread_fetch({"post_id": "1"})')
+    assert "private details" in venice_api.get_trace()["route"]["reason"]
 
 
 def test_a_blocked_link_gets_the_scam_warning_without_a_model_call(venice):

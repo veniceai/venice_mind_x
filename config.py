@@ -69,6 +69,7 @@ class Config:
     DECLINE_PRIVATE_INFO = "Not digging up or posting anyone's personal details."
     ROUTER_STATE_MAX_CHARS = 12_000  # Clef reads up to 32,768 tokens in total
     ROUTER_IMAGE_TEXT_MAX_CHARS = 3_000  # what read_images() found in the thread's images
+    LOOKUP_FETCHED_MAX_CHARS = 8_000     # tool results the per-round lookup check reads
     # When Clef errors, the mention waits for the next poll (about every 3
     # minutes); after this many tries the bot gives up on it without replying.
     CLEF_MAX_ATTEMPTS = 10

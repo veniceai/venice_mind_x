@@ -64,6 +64,20 @@ QUESTIONS = {
 }
 
 
+LOOKUP_QUESTIONS = {
+    "private_lookup": {
+        "type": "noul",
+        "instructions": (
+            "Would `tool_calls` find or reveal a specific private individual's real identity, home "
+            "address, phone number, personal email, workplace or other private details, either by "
+            "searching for those details or by looking up a person whom `fetched`, `image_text`, "
+            "`thread` or `question` asks to have found? Looking up the account that posted such a "
+            "request, or public accounts and posts to answer `question`, does not count."
+        ),
+    },
+}
+
+
 @dataclass
 class Route:
     lane: str
@@ -105,29 +119,53 @@ def build_state(query: str, context: Optional[str], has_image: bool, image_text:
     }
 
 
+def _ask_clef(state: dict, questions: dict) -> dict:
+    r = requests.post(
+        Config.VENICE_DECISIONS_URL,
+        json={"model": Config.MODEL_ROUTER, "state": state, "questions": questions},
+        headers={
+            "Authorization": f"Bearer {Config.VENICE_API_KEY}",
+            "Content-Type": "application/json",
+        },
+        timeout=Config.ROUTER_TIMEOUT_SECONDS,
+    )
+    r.raise_for_status()
+    return r.json()["answers"]
+
+
+def lookup_declined(question: str, thread: str, tool_calls: str, fetched: str = "", image_text: str = "") -> bool:
+    """Clef's check on a round of X tool calls, before they run. route() declines a
+    doxxing request it can see up front; this catches the model being steered into
+    one later, by a post or image its own lookups brought in. Raises ClefUnavailable
+    if Clef can't answer."""
+    if not Config.ROUTER_ENABLED:
+        return False
+    state = {
+        "question": question,
+        "thread": (thread or "")[-Config.ROUTER_STATE_MAX_CHARS:],
+        "tool_calls": tool_calls,
+        "fetched": fetched[-Config.LOOKUP_FETCHED_MAX_CHARS:],
+        "image_text": image_text[:Config.ROUTER_IMAGE_TEXT_MAX_CHARS],
+    }
+    try:
+        p = float(_ask_clef(state, LOOKUP_QUESTIONS)["private_lookup"]["noul"])
+    except Exception as e:
+        logger.error(f"Lookup check ({Config.MODEL_ROUTER}) failed ({e}); leaving the mention for the next poll")
+        raise ClefUnavailable(f"lookup check: {e}") from e
+    if p >= Config.ROUTER_PRIVATE_INFO_THRESHOLD:
+        logger.warning(f"🔒 Declining: these X lookups would dig up someone's private details ({p:.2f}): {tool_calls[:200]}")
+        return True
+    return False
+
+
 def route(query: str, context: Optional[str] = None, has_image: bool = False, image_text: str = "") -> Route:
     """`image_text` is what venice_api.read_images() found in the thread's images.
     Clef can't see images, so without it a request written in one skips the decline."""
     if not Config.ROUTER_ENABLED:
         return Route(UNBIASED, reason="router disabled")
 
-    payload = {
-        "model": Config.MODEL_ROUTER,
-        "state": build_state(query, context, has_image, image_text),
-        "questions": QUESTIONS,
-    }
     try:
-        r = requests.post(
-            Config.VENICE_DECISIONS_URL,
-            json=payload,
-            headers={
-                "Authorization": f"Bearer {Config.VENICE_API_KEY}",
-                "Content-Type": "application/json",
-            },
-            timeout=Config.ROUTER_TIMEOUT_SECONDS,
-        )
-        r.raise_for_status()
-        answers = r.json()["answers"]
+        answers = _ask_clef(build_state(query, context, has_image, image_text), QUESTIONS)
         charged = float(answers["charged"]["noul"])
         filtered = float(answers["filtered"]["noul"])
         complex_ = float(answers["complex"]["noul"])

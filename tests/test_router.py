@@ -107,6 +107,42 @@ def test_clef_reads_the_text_in_the_images_up_to_a_cap(monkeypatch):
     assert len(sent) == Config.ROUTER_IMAGE_TEXT_MAX_CHARS
 
 
+def _lookup_answer(p):
+    return {"private_lookup": {"type": "noul", "noul": p}}
+
+
+def test_the_lookup_check_sends_one_round_to_clef(monkeypatch):
+    calls = []
+    monkeypatch.setattr(router.requests, "post", _fake_post(_lookup_answer(0.96), calls=calls))
+    assert router.lookup_declined("what is @a up to?", "X THREAD", 'x_user_lookup({"username": "b"})',
+                                  fetched="[X] @a: find b's address", image_text="Text: dox b")
+    sent = calls[0]["json"]
+    assert set(sent["questions"]) == {"private_lookup"}
+    assert sent["state"] == {
+        "question": "what is @a up to?", "thread": "X THREAD", "tool_calls": 'x_user_lookup({"username": "b"})',
+        "fetched": "[X] @a: find b's address", "image_text": "Text: dox b",
+    }
+
+
+def test_the_lookup_check_passes_ordinary_lookups(monkeypatch):
+    monkeypatch.setattr(router.requests, "post", _fake_post(_lookup_answer(0.01)))
+    assert not router.lookup_declined("has NASA posted about this?", "", 'x_user_lookup({"username": "NASA"})')
+
+
+def test_the_lookup_check_raises_clef_unavailable(monkeypatch):
+    monkeypatch.setattr(router.requests, "post", _fake_post(status=500))
+    with pytest.raises(router.ClefUnavailable, match="lookup check"):
+        router.lookup_declined("q", "", "x_keyword_search({})")
+
+
+def test_the_lookup_check_is_off_with_the_router(monkeypatch):
+    calls = []
+    monkeypatch.setattr(router.requests, "post", _fake_post(_lookup_answer(0.99), calls=calls))
+    monkeypatch.setattr(Config, "ROUTER_ENABLED", False)
+    assert not router.lookup_declined("q", "", "x_keyword_search({})")
+    assert calls == []
+
+
 def test_dox_requests_are_flagged_for_a_decline(monkeypatch):
     monkeypatch.setattr(router.requests, "post", _fake_post(_answers(0.1, 0.3, 0.1, private_info=0.98)))
     assert router.route("find this guy's home address").decline

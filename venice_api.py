@@ -10,9 +10,9 @@ import re
 import logging
 import requests
 from datetime import datetime, timezone
-from typing import Optional, List
+from typing import Callable, List, Optional
 from config import Config
-from router import COMPLEX, route
+from router import COMPLEX, lookup_declined, route
 from safety import (
     screen_urls,
     build_url_safety_context,
@@ -39,6 +39,7 @@ _FINAL_RE = re.compile(r"\[FINAL_REPLY\](.*?)\[/FINAL_REPLY\]", re.DOTALL | re.I
 _NOTES_RE = re.compile(r"\[NOTES\](.*?)\[/NOTES\]", re.DOTALL | re.IGNORECASE)
 
 _BANNED = ("Hey there!", "Hi!", "Hello!", "Stay safe", "Be careful", "Be mindful")
+_DECLINE = f"[FINAL_REPLY]{Config.DECLINE_PRIVATE_INFO}[/FINAL_REPLY]"
 
 # Keywords that indicate the query needs fresh web data
 _FRESH_DATA_KEYWORDS = (
@@ -252,6 +253,13 @@ def _chat(
         return None
 
 
+def _describe_calls(calls: list) -> str:
+    """Tool calls as `name(arguments)`, for the lookup check."""
+    return "; ".join(
+        f"{(c.get('function') or {}).get('name')}({(c.get('function') or {}).get('arguments')})" for c in calls
+    )
+
+
 def _call_venice(
     model: str,
     system: str,
@@ -264,6 +272,7 @@ def _call_venice(
     web: bool = True,
     image_parts: Optional[list] = None,
     evidence: Optional[list] = None,
+    lookup_check: Optional[Callable[[str, str, str], bool]] = None,
 ) -> Optional[str]:
     """Run a completion, executing the model's X tool calls when a toolbox is given.
 
@@ -272,6 +281,10 @@ def _call_venice(
 
     Venice skips web search when the last user message holds an image, so
     `image_parts` go in their own user message ahead of the text.
+
+    `lookup_check(tool_calls, fetched, viewed)` runs before each round of tool
+    calls, with what the lookups returned so far and the text of images the
+    model viewed; True stops the loop with the doxxing decline.
     """
     messages = [{"role": "system", "content": f"{system}\n\n{_date_context()}"}]
     if image_parts:
@@ -283,6 +296,8 @@ def _call_venice(
         and _supports(model, "supportsFunctionCalling", True)
     )
     rounds = Config.X_TOOL_MAX_ROUNDS if use_tools else 0
+    fetched: List[str] = []
+    viewed: List[str] = []
 
     turn = retried = 0
     while turn <= rounds:
@@ -307,6 +322,8 @@ def _call_venice(
                 continue
             return text or None
         turn += 1
+        if lookup_check and lookup_check(_describe_calls(calls), "\n".join(fetched), "\n".join(viewed)):
+            return _DECLINE
 
         assistant = {"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls}
         if msg.get("reasoning_content"):
@@ -314,18 +331,23 @@ def _call_venice(
         messages.append(assistant)
         for call in calls:
             fn = call.get("function") or {}
-            messages.append({
-                "role": "tool",
-                "tool_call_id": call.get("id"),
-                "content": toolbox.run(fn.get("name"), fn.get("arguments")),
-            })
+            result = toolbox.run(fn.get("name"), fn.get("arguments"))
+            fetched.append(result)
+            messages.append({"role": "tool", "tool_call_id": call.get("id"), "content": result})
         images = toolbox.take_images()
         if images:
+            parts = [{"type": "image_url", "image_url": {"url": img.data_uri()}} for img in images]
+            if lookup_check:
+                seen = read_images(parts)
+                if seen is None:
+                    # The lookup check can't read these images, so this reply makes no more lookups.
+                    rounds = turn
+                else:
+                    viewed.append(seen)
             messages.append({
                 "role": "user",
                 "content": [{"type": "text", "text": "Images you asked to view: "
-                             + "; ".join(img.label for img in images)}]
-                + [{"type": "image_url", "image_url": {"url": img.data_uri()}} for img in images],
+                             + "; ".join(img.label for img in images)}] + parts,
             })
             # A text-only last user message keeps web search running.
             messages.append({"role": "user", "content": "Continue with the question above."})
@@ -382,6 +404,9 @@ def analyse(
       Nothing is scraped.
     - The thread's images are read (read_images) before routing, so the doxxing
       decline sees a request written in one; if the read fails, no X tools run.
+    - Before each round of X tool calls, Clef checks whether the lookups would
+      dig up someone's private details (router.lookup_declined), with what
+      earlier lookups and viewed images brought in; a hit returns the decline.
     """
     reset_trace()
     target = Config.reply_target()
@@ -490,7 +515,12 @@ def analyse(
     }
     if r.decline:
         logger.warning(f"🔒 Declining a request for someone's private details: {query[:80]}")
-        return f"[FINAL_REPLY]{Config.DECLINE_PRIVATE_INFO}[/FINAL_REPLY]"
+        return _DECLINE
+
+    def lookup_check(tool_calls: str, fetched: str, viewed: str) -> bool:
+        seen = "\n".join(t for t in (image_text, viewed) if t)
+        return lookup_declined(query, context or "", tool_calls, fetched, seen)
+
     lane = r.lane
     result = None
     for model, effort in _lane_chain(lane):
@@ -498,8 +528,11 @@ def analyse(
             model, Config.ANALYST_PROMPT, msg,
             force_search=force_search,
             reasoning_effort=effort, toolbox=toolbox, image_parts=image_parts,
-            evidence=evidence,
+            evidence=evidence, lookup_check=lookup_check if toolbox is not None else None,
         )
+        if out == _DECLINE:
+            _trace["route"]["reason"] = "declined: the X lookups would dig up someone's private details"
+            return out
         if not out:
             logger.warning(f"{model} returned nothing — trying the next model")
             continue
