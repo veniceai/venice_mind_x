@@ -46,6 +46,9 @@ class Config:
     # Next in line when a lane's model errors or refuses.
     MODEL_FALLBACK = "deepseek-v4-1-flash-uncensored"       # $0.33/$1.32, 1M ctx
     MODEL_LAST_RESORT = "venice-uncensored-1-2"             # $0.20/$0.90, 128K ctx
+    # Reads the thread's images for the doxxing checks (Clef can't see images): the
+    # standard build, so those checks don't rest on the abliterated model they constrain.
+    MODEL_IMAGE_READER = "deepseek-v4-1-flash-1214"         # $0.15/$0.60, 1M ctx
 
     # Reasoning effort per call site; only sent to models whose catalog entry
     # has supportsReasoningEffort.
@@ -69,7 +72,7 @@ class Config:
     DECLINE_PRIVATE_INFO = "Not digging up or posting anyone's personal details."
     ROUTER_STATE_MAX_CHARS = 12_000  # Clef reads up to 32,768 tokens in total
     ROUTER_IMAGE_TEXT_MAX_CHARS = 3_000  # what read_images() found in the thread's images
-    LOOKUP_FETCHED_MAX_CHARS = 8_000     # tool results the per-round lookup check reads
+    LOOKUP_FETCHED_MAX_CHARS = 12_000    # tool results the per-round lookup check reads
     # When Clef errors, the mention waits for the next poll (about every 3
     # minutes); after this many tries the bot gives up on it without replying.
     CLEF_MAX_ATTEMPTS = 10
@@ -93,6 +96,7 @@ class Config:
             "MODEL_COMPLEX": cls.MODEL_COMPLEX,
             "MODEL_FALLBACK": cls.MODEL_FALLBACK,
             "MODEL_LAST_RESORT": cls.MODEL_LAST_RESORT,
+            "MODEL_IMAGE_READER": cls.MODEL_IMAGE_READER,
             "MODEL_ROUTER": cls.MODEL_ROUTER,
         }
 

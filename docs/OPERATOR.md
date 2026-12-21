@@ -72,7 +72,8 @@ is told those tools are unavailable.
   | `obliteratus-kimi-k3-1-pro` | Complex lane |
   | `deepseek-v4-1-flash-uncensored` | Fallback |
   | `venice-uncensored-1-2` | Last resort |
-  | `clef-api` | Router and final-reply gate, via `POST /api/v1/decisions` (Beta) |
+  | `deepseek-v4-1-flash-1214` | Reads thread images for the doxxing checks |
+  | `clef-api` | Router, X lookup check and final-reply gate, via `POST /api/v1/decisions` (Beta) |
 
   At startup the bot logs CRITICAL if the main model is missing and ERROR for
   the others.

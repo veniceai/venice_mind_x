@@ -7,13 +7,16 @@ pick the lane (`choose_lane`), the fourth flags requests to dox someone, which
 get a one-line decline. If Clef can't answer, `route()` raises ClefUnavailable
 and the bot leaves the mention for its next poll instead of answering unrouted.
 """
+import json
 import logging
+import re
 from dataclasses import dataclass
-from typing import Optional
+from typing import List, Optional
 
 import requests
 
 from config import Config
+from utils import keep_both_ends
 
 logger = logging.getLogger(__name__)
 
@@ -109,14 +112,38 @@ def choose_lane(charged: Optional[float], filtered: Optional[float], complex_: O
 
 
 def build_state(query: str, context: Optional[str], has_image: bool, image_text: str = "") -> dict:
-    thread = context or ""
-    if len(thread) > Config.ROUTER_STATE_MAX_CHARS:
-        # Keep the end: the posts nearest the mention matter most.
-        thread = thread[-Config.ROUTER_STATE_MAX_CHARS:]
+    # Both ends: the posts nearest the mention matter most, and a request can sit at the root.
     return {
-        "question": query, "thread": thread, "has_image": has_image,
-        "image_text": image_text[:Config.ROUTER_IMAGE_TEXT_MAX_CHARS],
+        "question": query,
+        "thread": keep_both_ends(context or "", Config.ROUTER_STATE_MAX_CHARS),
+        "has_image": has_image,
+        "image_text": keep_both_ends(image_text, Config.ROUTER_IMAGE_TEXT_MAX_CHARS),
     }
+
+
+def describe_calls(calls: list) -> str:
+    """Tool calls as `name(arguments)`."""
+    return "; ".join(
+        f"{(c.get('function') or {}).get('name')}({(c.get('function') or {}).get('arguments')})" for c in calls
+    )
+
+
+def _call_targets(calls: list) -> List[str]:
+    """The handles, post ids, links and search terms the tool calls name."""
+    targets = []
+    for c in calls:
+        try:
+            args = json.loads((c.get("function") or {}).get("arguments") or "{}")
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(args, dict):
+            continue
+        targets += [str(args[k]).lstrip("@") for k in ("username", "post_id", "url") if args.get(k)]
+        for term in re.findall(r"[\w@:./-]{4,}", str(args.get("query") or "")):
+            term = term.split(":", 1)[-1].lstrip("@")
+            if len(term) >= 4:
+                targets.append(term)
+    return list(dict.fromkeys(targets))
 
 
 def _ask_clef(state: dict, questions: dict) -> dict:
@@ -133,19 +160,28 @@ def _ask_clef(state: dict, questions: dict) -> dict:
     return r.json()["answers"]
 
 
-def lookup_declined(question: str, thread: str, tool_calls: str, fetched: str = "", image_text: str = "") -> bool:
-    """Clef's check on a round of X tool calls, before they run. route() declines a
-    doxxing request it can see up front; this catches the model being steered into
-    one later, by a post or image its own lookups brought in. Raises ClefUnavailable
-    if Clef can't answer."""
+def lookup_declined(
+    question: str, thread: str, calls: list, fetched: str = "", image_text: str = "", viewed_text: str = "",
+) -> bool:
+    """Clef's check on a round of X tool calls (the model's `tool_calls` entries),
+    before they run. route() declines a doxxing request it can see up front; this
+    catches the model being steered into one later, by a post or image its own
+    lookups brought in. The model reads everything, so wherever a text is trimmed
+    the check keeps its start, its end and the passages naming what the calls look
+    up; the text of images viewed during the loop (`viewed_text`) has its own
+    budget. Raises ClefUnavailable if Clef can't answer."""
     if not Config.ROUTER_ENABLED:
         return False
+    targets = _call_targets(calls)
+    images = (image_text, viewed_text)
     state = {
         "question": question,
-        "thread": (thread or "")[-Config.ROUTER_STATE_MAX_CHARS:],
-        "tool_calls": tool_calls,
-        "fetched": fetched[-Config.LOOKUP_FETCHED_MAX_CHARS:],
-        "image_text": image_text[:Config.ROUTER_IMAGE_TEXT_MAX_CHARS],
+        "thread": keep_both_ends(thread or "", Config.ROUTER_STATE_MAX_CHARS, targets),
+        "tool_calls": describe_calls(calls),
+        "fetched": keep_both_ends(fetched, Config.LOOKUP_FETCHED_MAX_CHARS, targets),
+        "image_text": "\n".join(
+            keep_both_ends(t, Config.ROUTER_IMAGE_TEXT_MAX_CHARS, targets) for t in images if t
+        ),
     }
     try:
         p = float(_ask_clef(state, LOOKUP_QUESTIONS)["private_lookup"]["noul"])
@@ -153,7 +189,10 @@ def lookup_declined(question: str, thread: str, tool_calls: str, fetched: str = 
         logger.error(f"Lookup check ({Config.MODEL_ROUTER}) failed ({e}); leaving the mention for the next poll")
         raise ClefUnavailable(f"lookup check: {e}") from e
     if p >= Config.ROUTER_PRIVATE_INFO_THRESHOLD:
-        logger.warning(f"🔒 Declining: these X lookups would dig up someone's private details ({p:.2f}): {tool_calls[:200]}")
+        logger.warning(
+            f"🔒 Declining: these X lookups would dig up someone's private details ({p:.2f}): "
+            f"{state['tool_calls'][:200]}"
+        )
         return True
     return False
 

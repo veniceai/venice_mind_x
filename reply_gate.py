@@ -16,6 +16,7 @@ import requests
 
 from config import Config
 from router import ClefUnavailable
+from utils import keep_both_ends
 
 logger = logging.getLogger(__name__)
 
@@ -106,11 +107,7 @@ def _evidence(sources: Evidence, x_posts: Evidence) -> str:
 
 def _thread(thread: str) -> str:
     """Both ends of a long thread: the root as well as the posts nearest the mention."""
-    limit = Config.GATE_THREAD_MAX_CHARS
-    if len(thread) <= limit:
-        return thread
-    head = limit // 3
-    return f"{thread[:head]}\n[…]\n{thread[-(limit - head):]}"
+    return keep_both_ends(thread, Config.GATE_THREAD_MAX_CHARS)
 
 
 def crossed_line(reply: str, thread: str = "", sources: Evidence = "", x_posts: Evidence = "") -> Optional[str]:

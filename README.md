@@ -114,7 +114,8 @@ tokens, from the Venice catalog on 2026-12-21.
 | `obliteratus-kimi-k3-1-pro` | Complex lane (reasoning effort `high`) | $2.00 / $10.00 |
 | `deepseek-v4-1-flash-uncensored` | Fallback | $0.33 / $1.32 |
 | `venice-uncensored-1-2` | Last resort | $0.20 / $0.90 |
-| `clef-api` | Router and final-reply gate (private decision model) | $0.05 / $0.05 |
+| `deepseek-v4-1-flash-1214` | Reads thread images for the doxxing checks (not the abliterated lane model) | $0.15 / $0.60 |
+| `clef-api` | Router, X lookup check and final-reply gate (private decision model) | $0.05 / $0.05 |
 
 Clef asks four yes/no questions per mention: is it charged (contested,
 political, a disputed claim), is it a topic a filtered model would dodge (drugs,
