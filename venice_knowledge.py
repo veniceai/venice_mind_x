@@ -3,7 +3,8 @@
 FAQ answers are served from a committed snapshot (venice_faqs.json), refreshed
 by scripts/fetch_venice_data.py. Model data is fetched live from the Venice API
 with a 6h in-process TTL cache, falling back to the committed venice_models.json
-snapshot on any failure.
+snapshot on any failure. Prompts only ever see the public catalog; the bot key's
+catalog, which also lists unreleased models, only checks the configured models.
 
 Security/domain rules and the curated essentials baseline live in
 config.ANALYST_PROMPT (always present, even if a snapshot is missing).
@@ -63,10 +64,17 @@ def relevant_faqs(query, context=None, limit=4):
 
 
 # ── Models (live API, 6h TTL, snapshot fallback) ─────────────
+# Two lists. The public catalog, fetched without a key, is what the bot may tell
+# people about. The catalog for the bot's key also lists models Venice hasn't
+# released (staff and beta models, provider routes), so it is only for checking
+# the bot's own models and never goes into a prompt.
 _models_cache = {"data": None, "ts": 0.0}
+_account_models_cache = {"data": None, "ts": 0.0}
 
 
 def _load_models_snapshot():
+    """The committed snapshot: the public catalog, plus any configured model it
+    lacks marked `account_only`."""
     try:
         with open(os.path.join(_DIR, Config.VENICE_MODELS_FILE), encoding="utf-8") as f:
             return json.load(f).get("data", [])
@@ -75,36 +83,50 @@ def _load_models_snapshot():
         return []
 
 
-def get_models(type=None):
-    """Live model list with a 6h TTL cache; falls back to the committed snapshot.
-
-    Pass `type` (e.g. "text", "image", "video") to filter; None returns all.
-    """
+def _cached_models(cache, headers, fallback):
     now = time.time()
-    fresh = _models_cache["data"] is not None and (
-        now - _models_cache["ts"] <= Config.VENICE_MODELS_TTL_SECONDS
+    fresh = cache["data"] is not None and (
+        now - cache["ts"] <= Config.VENICE_MODELS_TTL_SECONDS
     )
     if not fresh:
         try:
-            r = requests.get(
-                Config.VENICE_MODELS_URL + "?type=all",
-                headers={"Authorization": f"Bearer {Config.VENICE_API_KEY}"},
-                timeout=15,
-            )
+            r = requests.get(Config.VENICE_MODELS_URL + "?type=all", headers=headers, timeout=15)
             r.raise_for_status()
             data = r.json().get("data", [])
             if not data:
                 raise ValueError("empty model list")
         except Exception as e:
             logger.warning(f"Live models fetch failed ({e}); using snapshot")
-            data = _load_models_snapshot()
-        _models_cache["data"] = data
-        _models_cache["ts"] = now  # cache even failures to avoid hammering
+            data = fallback()
+        cache["data"] = data
+        cache["ts"] = now  # cache even failures to avoid hammering
+    return cache["data"] or []
 
-    data = _models_cache["data"] or []
+
+def get_models(type=None):
+    """Venice's public model list (no key), with a 6h TTL cache; falls back to
+    the committed snapshot without its `account_only` entries.
+
+    Pass `type` (e.g. "text", "image", "video") to filter; None returns all.
+    """
+    data = _cached_models(
+        _models_cache, {},
+        lambda: [m for m in _load_models_snapshot() if not m.get("account_only")],
+    )
     if type:
         data = [m for m in data if m.get("type") == type]
     return data
+
+
+def get_account_models():
+    """Every model the bot's key can call, unreleased ones included (6h TTL
+    cache, snapshot fallback). Only for checking the configured models; never
+    put this list in a prompt."""
+    return _cached_models(
+        _account_models_cache,
+        {"Authorization": f"Bearer {Config.VENICE_API_KEY}"},
+        _load_models_snapshot,
+    )
 
 
 # Most replies run on this model, so its absence is CRITICAL rather than ERROR.
@@ -125,7 +147,7 @@ def missing_configured_models(available_ids):
 
 
 def validate_configured_models():
-    """Check the bot's configured model IDs against Venice's live model list.
+    """Check the bot's configured model IDs against the models its key can call.
 
     Logs loudly (CRITICAL for the primary, ERROR for fallbacks) for any model
     that no longer exists, so a renamed/retired model surfaces as a clear,
@@ -136,7 +158,7 @@ def validate_configured_models():
     snapshot), skips validation with a warning rather than reporting every model
     as missing.
     """
-    available = [m.get("id") for m in get_models() if m.get("id")]
+    available = [m.get("id") for m in get_account_models() if m.get("id")]
     if not available:
         logger.warning(
             "Could not determine available Venice models; skipping model validation"
