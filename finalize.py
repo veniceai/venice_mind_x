@@ -25,15 +25,15 @@ def finalize_reply(
     participants, context_urls = list(participants), list(context_urls)
     for attempt in range(2):
         text = fit_x_rules(text, participants)
-        if attempt:
-            # A rewrite is new model output: it gets the checks craft_tweet() gave the draft.
-            if is_censored(text):
-                logger.warning("Not posting: the rewrite came back as a refusal")
-                return None, "refusal"
-            safe, reason = scan_output(text, context_urls)
-            if not safe:
-                logger.warning(f"Not posting: the rewrite fails the output scan ({reason})")
-                return None, "output_scan"
+        if attempt and is_censored(text):
+            # Rewrites only: a draft can be one of the canned warnings, which read like refusals.
+            logger.warning("Not posting: the rewrite came back as a refusal")
+            return None, "refusal"
+        # Scan what would post: fit_x_rules drops links, which can rejoin a command the draft's scan missed.
+        safe, reason = scan_output(text, context_urls)
+        if not safe:
+            logger.warning(f"Not posting: the reply fails the output scan ({reason})")
+            return None, "output_scan"
         failed = "token_returns" if mentions_token_returns(text) else crossed_line(text, thread, sources, x_posts)
         if not failed:
             return text, None
